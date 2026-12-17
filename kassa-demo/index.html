@@ -514,6 +514,8 @@ render(){
       <div class="cashrow">${['UAH','USD','EUR'].map(c=>`<div class="num">${money(cash[c],c)}<small>${c==='UAH'?'гривна':c==='USD'?'доллар':'евро'}</small></div>`).join('')}</div></div>
   </div>
 
+  <div class="card" style="margin-bottom:14px" id="staff">${this.staff()}</div>
+
   <div class="card" style="margin-bottom:14px" id="plan">${this.plan()}</div>
 
   <div class="row2">
@@ -531,8 +533,6 @@ render(){
   </div>
 
   <div class="card" style="margin-bottom:14px">${this.apts(sel)}</div>
-
-  <div class="card" style="margin-bottom:14px" id="staff">${this.staff()}</div>
 
   <div class="card">${this.journal()}</div>`;
 },
