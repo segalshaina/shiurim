@@ -128,6 +128,14 @@ textarea{min-height:64px;resize:vertical}
 .k .bar2{display:flex;height:6px;margin-top:10px;background:var(--bg)}
 .k .bar2 i{display:block;height:100%}
 
+.sted{border:1px solid var(--line);background:var(--bg);padding:14px;margin-bottom:14px}
+.stcols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.sth{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:13px}
+.stbtns{display:flex;gap:8px;align-items:center;margin-top:12px}
+.stlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.st{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border:1px solid var(--line);padding:10px 12px}
+.st b{display:block;font-size:15px}.st small{display:block;font-size:12px;color:var(--ink2);line-height:1.45;margin-top:3px}
+@media(max-width:760px){.stcols{grid-template-columns:1fr}}
 .pnote{font-size:13px;color:var(--ink2);margin:0 0 12px;line-height:1.55}
 .gold{color:#9A7A3C}
 .psum{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--ink2);margin-bottom:8px}
@@ -227,9 +235,9 @@ tr.new td{background:#FFF8E6}
   </div>
   <div class="side-note">
     <h2>Так выглядит экран сотрудника</h2>
-    <p>Открывается с иконки на телефоне, как обычное приложение. Без регистрации и без кода — сотрудник просто пишет своё имя. Пароль есть только у руководства.</p>
+    <p>Открывается с иконки на телефоне, как обычное приложение. Без регистрации и без кода — сотрудник нажимает на своё имя. Пароль есть только у руководства.</p>
     <ol>
-      <li>Написать своё имя и нажать «Войти»</li>
+      <li>Нажать на своё имя — у каждого свои кнопки</li>
       <li>Нажать «Получил», «Потратил» или оба</li>
       <li>Сумма, валюта, как заплатили, за что</li>
       <li>«Записать» — дата и время ставятся сами</li>
@@ -348,23 +356,33 @@ function view(v){
 }
 
 /* ================= WORKER ================= */
+
+/* ---------- сотрудники и их доступ: руководство решает, кто что может записывать ---------- */
+const STAFF={
+  'Андрей':{in:[...CAT_IN],out:[...CAT_OUT]},
+  'Ирина':{in:['Аренда','ЖЭК','Кладовка','Доплата авто','Инет','Хоумнет','Залог обычный','Залог за животного','Депозит','Доплата при выезде'],out:['Отдал при выезде']},
+  'Максим':{in:['Уборка','Допработа'],out:['Уборка','Ущерб по кв.']},
+  'Олег':{in:['Аренда','ЖЭК','Пеня аренда','Пеня ЖЭК'],out:[]}
+};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const findStaff=n=>Object.keys(STAFF).find(k=>k.toLowerCase()===String(n||'').trim().toLowerCase());
+const perm=()=>STAFF[findStaff(W.name)]||{in:[],out:[]};
 const W={name:(()=>{try{return localStorage.getItem('kassaName')||null}catch(e){return null}})(),pin:'',type:null,cur:'UAH',cat:null,pay:'Наличные',lastNew:[]};
 const body=()=>document.getElementById('phBody');
 function head(t,s,lo){document.getElementById('phTitle').textContent=t;document.getElementById('phSub').textContent=s;document.getElementById('logoutW').style.display=lo?'':'none'}
 
 function wLogin(){
-  head('Вход','Напишите своё имя',false);
+  head('Вход','Нажмите на своё имя',false);
+  const names=Object.keys(STAFF).sort((a,b)=>a.localeCompare(b));
   body().innerHTML=`
     <div class="lbl" style="margin-top:0">Кто вы?</div>
-    <input class="nameIn" id="wname" placeholder="Например: Ирина" autocomplete="name" onkeydown="if(event.key==='Enter')wEnter()" value="${(W.name||'').replace(/"/g,'&quot;')}" oninput="W.name=this.value.trim()||null;try{localStorage.setItem('kassaName',this.value.trim())}catch(e){}">
-    <div class="hint" style="margin-top:6px;text-align:left">Телефон запомнит имя — в следующий раз писать не нужно</div>
-    <div class="err" id="perr"></div>
-    <button class="save" style="width:100%;margin-top:18px" onclick="wEnter()">Войти</button>
-    <div class="hint">Код нужен только руководству</div>`;
+    <div class="names">${names.map((n,i)=>`<button class="${W.name===n?'on':''}" onclick="wEnter(${i})">${esc(n)}</button>`).join('')}</div>
+    <div class="hint" style="margin-top:14px">Без кода. Список имён ведёт руководство.</div>`;
 }
-function wEnter(){
-  if(!W.name){document.getElementById('perr').textContent='Сначала напишите своё имя';return}
-  wForm();
+function wEnter(i){
+  const n=Object.keys(STAFF).sort((a,b)=>a.localeCompare(b))[i];
+  W.name=n;try{localStorage.setItem('kassaName',n)}catch(e){}
+  W.in=blank();W.out=blank();wForm();
 }
 function wLogout(){try{localStorage.removeItem('kassaName')}catch(e){}W.name=null;W.pin='';W.in=blank();W.out=blank();wLogin()}
 
@@ -374,7 +392,7 @@ W.in=blank();W.out=blank();
 function wToggle(t){W[t].on=!W[t].on;wForm()}
 function wSet(t,k,v){W[t][k]=v;wForm()}
 function part(t){
-  const P=W[t], cats=t==='in'?CAT_IN:CAT_OUT;
+  const P=W[t], cats=perm()[t];
   return `<div class="part ${t}">
     <div class="ph"><span>${t==='in'?'+ Получил':'− Потратил'}</span><button class="x" onclick="wToggle('${t}')">убрать</button></div>
     <div class="lbl">Сумма</div>
@@ -392,11 +410,11 @@ function wForm(){
   const needApt=W.in.on||['Уборка','Ущерб по кв.',DEP_OUT].includes(W.out.cat);
   body().innerHTML=`
     <div class="when">Дата и время запишутся сами: <b>${NOWD} ${MGEN[NOWM]}, ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</b></div>
-    <div class="dir">
-      <button class="in ${W.in.on?'on':''}" onclick="wToggle('in')"><span class="arrow">+</span><b>Получил</b><small>деньги пришли</small></button>
-      <button class="out ${W.out.on?'on':''}" onclick="wToggle('out')"><span class="arrow">−</span><b>Потратил</b><small>деньги ушли</small></button>
+    <div class="dir" style="${perm().in.length&&perm().out.length?'':'grid-template-columns:1fr'}">
+      ${perm().in.length?`<button class="in ${W.in.on?'on':''}" onclick="wToggle('in')"><span class="arrow">+</span><b>Получил</b><small>деньги пришли</small></button>`:''}
+      ${perm().out.length?`<button class="out ${W.out.on?'on':''}" onclick="wToggle('out')"><span class="arrow">−</span><b>Потратил</b><small>деньги ушли</small></button>`:''}
     </div>
-    <div class="both">Можно выбрать одно или оба сразу</div>
+    ${perm().in.length&&perm().out.length?`<div class="both">Можно выбрать одно или оба сразу</div>`:""}
     ${W.in.on?part('in'):''}${W.out.on?part('out'):''}
     ${any?`
     ${needApt?`<div class="lbl">Квартира</div>
@@ -514,6 +532,8 @@ render(){
 
   <div class="card" style="margin-bottom:14px">${this.apts(sel)}</div>
 
+  <div class="card" style="margin-bottom:14px" id="staff">${this.staff()}</div>
+
   <div class="card">${this.journal()}</div>`;
 },
 login(){const v=document.getElementById('mp').value;if(v==='7777'){this.auth=true;this.render()}else document.getElementById('merr').textContent='Неверный пароль'},
@@ -570,6 +590,38 @@ plan(){
     <button class="btn" onclick="M.addPlan()">Добавить</button></div>`;
 },
 rp(){document.getElementById('plan').innerHTML=this.plan()},
+ed:null,
+staff(){
+  const names=Object.keys(STAFF).sort((a,b)=>a.localeCompare(b));
+  const sum=(arr,all)=>!arr.length?'<span class="flat">нет</span>':arr.length===all.length?'все':arr.map(esc).join(', ');
+  const e=this.ed;
+  const editor=e?`<div class="sted">
+    <div class="lbl" style="margin-top:0">${e.orig?'Изменить сотрудника':'Новый сотрудник'}</div>
+    <input class="nameIn" id="stn" placeholder="Имя сотрудника" value="${esc(e.name)}" oninput="M.ed.name=this.value">
+    <div class="stcols">${['in','out'].map(t=>`<div><div class="sth"><b class="${t==='in'?'up':'down'}">${t==='in'?'+ Может записать приход':'− Может записать расход'}</b><button class="link" onclick="M.all('${t}')">все / ничего</button></div>
+      <div class="chips">${(t==='in'?CAT_IN:CAT_OUT).map((c,i)=>`<button class="${e[t].includes(c)?'on':''}" onclick="M.tg('${t}',${i})">${c}</button>`).join('')}</div></div>`).join('')}</div>
+    <div class="err" id="sterr"></div>
+    <div class="stbtns"><button class="btn" onclick="M.saveSt()">Сохранить</button><button class="btn ghost" onclick="M.ed=null;M.rs()">Отмена</button>${e.orig?`<span style="margin-left:auto"></span><button class="link" style="color:var(--out)" onclick="M.delSt()">удалить сотрудника</button>`:''}</div></div>`:'';
+  return `<div class="ch"><h3>Сотрудники и доступ</h3>${e?'':`<button class="btn" onclick="M.newSt()">+ Добавить сотрудника</button>`}</div>
+  <p class="pnote">Новый сотрудник сразу появляется в списке имён на телефоне. Каждый видит только те кнопки, которые вы ему открыли. Если у него нет ни одной статьи расхода — кнопки «Потратил» у него просто нет.</p>
+  ${editor}
+  <div class="stlist">${names.map((n,i)=>`<div class="st"><div><b>${esc(n)}</b><small><span class="up">приход:</span> ${sum(STAFF[n].in,CAT_IN)}</small><small><span class="down">расход:</span> ${sum(STAFF[n].out,CAT_OUT)}</small></div><button class="btn ghost" onclick="M.editSt(${i})">Изменить</button></div>`).join('')}</div>`;
+},
+rs(){document.getElementById('staff').innerHTML=this.staff()},
+newSt(){this.ed={orig:null,name:'',in:['Аренда'],out:[]};this.rs();document.getElementById('stn').focus()},
+editSt(i){const n=Object.keys(STAFF).sort((a,b)=>a.localeCompare(b))[i];this.ed={orig:n,name:n,in:[...STAFF[n].in],out:[...STAFF[n].out]};this.rs();document.getElementById('staff').scrollIntoView({block:'start'})},
+tg(t,i){const c=(t==='in'?CAT_IN:CAT_OUT)[i],a=this.ed[t],j=a.indexOf(c);j<0?a.push(c):a.splice(j,1);this.rs()},
+all(t){const L=t==='in'?CAT_IN:CAT_OUT;this.ed[t]=this.ed[t].length===L.length?[]:[...L];this.rs()},
+saveSt(){
+  const e=this.ed, n=e.name.trim(), er=document.getElementById('sterr');
+  if(!n){er.textContent='Напишите имя';return}
+  const same=findStaff(n); if(same&&same!==e.orig){er.textContent='Сотрудник с таким именем уже есть';return}
+  if(!e.in.length&&!e.out.length){er.textContent='Откройте хотя бы одну статью';return}
+  if(e.orig&&e.orig!==n)delete STAFF[e.orig];
+  STAFF[n]={in:CAT_IN.filter(c=>e.in.includes(c)),out:CAT_OUT.filter(c=>e.out.includes(c))};
+  this.ed=null;this.rs();toast('Сохранено: '+n);
+},
+delSt(){delete STAFF[this.ed.orig];toast('Сотрудник удалён');this.ed=null;this.rs()},
 addPlan(){
   const [t,cat]=document.getElementById('pc').value.split('|'), amount=parseFloat((document.getElementById('pa').value||'').replace(',','.')), day=Math.min(31,Math.max(1,parseInt(document.getElementById('pd').value)||1));
   if(!(amount>0)){toast('Укажите сумму');return}
