@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Собери все перья!</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}:root{--k:#2B2640}
+html,body{height:100%}body{font:700 18px/1.35 Onest,sans-serif;color:var(--k);background:linear-gradient(150deg,#DDEEFF,#F6F1FF 45%,#FFE9F3);overflow:hidden;-webkit-user-select:none;user-select:none}
+#app{height:100%;display:flex;flex-direction:column;padding:16px clamp(14px,4vw,56px) 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+h1{font:800 clamp(20px,3.4vw,38px)/1.15 Unbounded,sans-serif}#stat{font:700 clamp(14px,2vw,22px) Unbounded,sans-serif;white-space:nowrap}
+#main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+svg{display:block;width:100%;height:auto;overflow:visible}
+button{font:800 20px Onest,sans-serif;color:var(--k);background:#FFE7A0;border:3px solid var(--k);border-radius:16px;padding:13px 24px;box-shadow:0 5px 0 var(--k);cursor:pointer;touch-action:manipulation}button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--k)}
+.menu{display:grid;gap:18px;width:min(420px,90%)}
+.fth{position:absolute;width:58px;height:58px;cursor:pointer;transition:left 1.1s linear,top 1.1s linear,opacity .25s;touch-action:none}.fth svg{pointer-events:none}
+.res{text-align:center;background:#fff;border:4px solid var(--k);border-radius:26px;box-shadow:0 8px 0 var(--k);padding:28px 34px;width:min(520px,94%)}
+.res .big{font:800 clamp(46px,9vw,76px)/1.1 Unbounded,sans-serif;margin:8px 0}.res .sh{background:#C8F2DA;border:3px dashed var(--k);border-radius:14px;padding:10px 14px;margin:18px 0}
+body.emb .sh{display:none}body.emb #app{padding-top:30px}body.emb .res button{margin-top:18px}
+.gridp{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:clamp(8px,1.4vw,16px);width:100%;max-width:980px;flex:1;min-height:0;max-height:560px;margin-top:10px}
+.bar{min-height:64px;margin-top:8px;display:flex;gap:16px;align-items:center;justify-content:center;font-size:clamp(16px,2vw,21px)}.bar button{padding:9px 24px}.c.o.n{background:#FFD3E3}.ln{text-align:center}
+.c{position:relative;background:#B9A4F0;border:3px solid var(--k);border-radius:16px;box-shadow:0 4px 0 var(--k);cursor:pointer;display:grid;place-items:center;text-align:center;padding:6px;overflow:hidden;min-height:0}
+.c .q{font:800 30px Unbounded,sans-serif;color:#fff}.c .in{display:none;font-size:clamp(13px,1.75vw,20px);line-height:1.2}.c.o{background:#fff}.c.o .q{display:none}.c.o .in{display:block}.c.d{background:#C8F2DA}
+.c .pc{height:clamp(46px,10vh,92px);display:grid;place-items:center;margin-bottom:4px}.c .pc>svg{height:clamp(46px,10vh,92px);width:auto;max-width:100%}.tri{display:flex;justify-content:center}.tri svg{height:clamp(34px,8vh,70px);width:auto;margin:0 -5px}
+.bad{background:#FFD3E3;border:3px solid var(--k);border-radius:18px;padding:16px 24px;font-size:clamp(20px,3vw,30px);text-align:center;width:100%;max-width:820px}
+.lbl{font-size:17px;margin:16px 0 8px}
+.ln{min-height:74px;width:100%;max-width:820px;background:#fff;border:3px dashed var(--k);border-radius:18px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:clamp(19px,2.6vw,26px)}.ln.ok{background:#C8F2DA;border-style:solid}
+.tl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 0;min-height:60px;max-width:820px}.tl button{background:#fff;font-size:clamp(18px,2.4vw,24px);padding:11px 18px}.tl button.u{visibility:hidden}
+.who{display:flex;gap:clamp(10px,2vw,24px);width:100%;max-width:1080px}.who .k{flex:1;min-height:clamp(120px,26vh,190px);background:#B9A4F0;border:3px solid var(--k);border-radius:18px;box-shadow:0 5px 0 var(--k);display:grid;place-items:center;text-align:center;padding:14px;font-size:clamp(16px,2.1vw,27px);line-height:1.3;color:#fff}.who .k.o{background:#fff;color:var(--k)}
+.ans{height:clamp(150px,32vh,220px);margin-top:20px;display:flex;gap:28px;align-items:center;justify-content:center;font:800 clamp(22px,3.4vw,42px)/1.2 Unbounded,sans-serif}.ans .pc{width:clamp(90px,16vw,170px);height:100%;display:grid;place-items:center}.ans .pc>svg{max-height:clamp(130px,28vh,190px)}.ans .tri svg{height:74px;margin:0 -8px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;min-height:60px}
+.case{background:#fff;border:3px solid var(--k);border-radius:20px;box-shadow:0 6px 0 var(--k);padding:clamp(18px,4vh,34px) 28px;font-size:clamp(21px,3vw,36px);text-align:center;width:100%;max-width:980px}
+.opt{display:flex;gap:18px;width:100%;max-width:980px;margin:clamp(18px,4vh,32px) 0 22px}.opt button{flex:1;background:#E4DBFF;font-size:clamp(17px,2vw,25px);line-height:1.3;min-height:96px}.opt button.on{background:#FFC83D}
+.th{min-height:72px;font-size:clamp(19px,2.3vw,28px);text-align:center;display:grid;place-items:center;margin-bottom:12px}.th span{background:#C8F2DA;border:3px solid var(--k);border-radius:16px;padding:12px 26px}
+@keyframes sk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.sk{animation:sk .16s 2;background:#FFD3E3!important}
+@media(max-width:620px){.who,.opt{flex-direction:column}.who .k{min-height:70px}.opt button{min-height:60px}.c .tri{width:84px}.c .tri svg{height:27px;width:28px;margin:0}.gridp{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);max-height:none}}
+</style></head><body><div id="app"><header><h1 id="h"></h1><div id="stat"></div></header><div id="main"></div></div>
+<script>
+/*MODE*/
+const P=[],F="<svg viewBox=\"0 0 60 60\"><path d=\"M15 48Q11 30 25 17Q38 6 55 5Q55 21 45 32L38 31L40 37Q30 47 15 48Z\" fill=\"#E3F1FF\" stroke=\"#2B2640\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M4 57Q18 40 46 14\" stroke=\"#2B2640\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M22 38Q20 30 23 24M30 30Q29 22 33 16M26 35Q34 37 38 34M35 25Q43 26 48 22\" stroke=\"#7FA9D6\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/></svg>",PL="<svg viewBox=\"0 0 300 220\" style=\"\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M30 34Q150 8 270 34Q292 110 270 186Q150 212 30 186Q8 110 30 34Z\" fill=\"#B9DDFF\" stroke=\"#2B2640\" stroke-width=\"6\"/><path d=\"M50 52Q150 32 250 52\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"123.0\" cy=\"106\" r=\"6.8999999999999995\" fill=\"#2B2640\"/><circle cx=\"177.0\" cy=\"106\" r=\"6.8999999999999995\" fill=\"#2B2640\"/><circle cx=\"125.4\" cy=\"103.3\" r=\"2.4000000000000004\" fill=\"#fff\"/><circle cx=\"179.4\" cy=\"103.3\" r=\"2.4000000000000004\" fill=\"#fff\"/><ellipse cx=\"106.5\" cy=\"121.0\" rx=\"9.0\" ry=\"6.0\" fill=\"#FF8FB5\" opacity=\".7\"/><ellipse cx=\"193.5\" cy=\"121.0\" rx=\"9.0\" ry=\"6.0\" fill=\"#FF8FB5\" opacity=\".7\"/><path d=\"M136.5 119.5q13.5 15.0 27.0 0\" fill=\"none\" stroke=\"#2B2640\" stroke-width=\"4.800000000000001\"/></svg>",W=[],WHO=[],CS=[];
+const $=s=>document.querySelector(s),m=$('#main'),st=$('#stat');let T=null;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+if(window.MODE)document.body.classList.add('emb');
+function res(big,txt,again){st.textContent='';m.innerHTML='<div class="res"><div>Мой результат</div><div class="big">'+big+'</div><div>'+txt+'</div><div class="sh">Сделай скриншот и отправь учительнице</div><button>Ещё раз</button></div>';m.querySelector('button').onclick=again}
+function perya(){$('#h').textContent='Собери все перья!';st.textContent='40 перьев';m.innerHTML='<div style="width:min(340px,70vw);margin-bottom:26px">'+PL+'</div><button style="font-size:28px;padding:20px 38px">Разрезать подушку</button>';
+ m.querySelector('button').onclick=()=>{m.innerHTML='';let got=0,left=15;const w=m.clientWidth-58,h=m.clientHeight-58;const upd=()=>st.textContent=got+' из 40 · '+left+' с';
+  for(let i=0;i<40;i++){const f=document.createElement('div');f.className='fth';f.innerHTML=F;f.style.left=w/2+'px';f.style.top=h/3+'px';f.style.transform='rotate('+Math.random()*360+'deg)';f.addEventListener('pointerdown',()=>{if(f.x||!T)return;f.x=1;got++;f.style.opacity=0;setTimeout(()=>f.remove(),260);upd()});m.appendChild(f)}
+  const all=()=>[...m.querySelectorAll('.fth')],out=f=>{f.o=1;f.style.left=(Math.random()<.5?-160:innerWidth+160)+'px'};
+  const mv=()=>all().forEach(f=>{if(f.o||f.x)return;if(Math.random()<(15-left)/15*.16)out(f);else{f.style.left=Math.random()*w+'px';f.style.top=Math.random()*h+'px'}});
+  setTimeout(mv,50);upd();T=setInterval(()=>{left--;upd();mv();if(left<=0){clearInterval(T);T=null;all().forEach(out);setTimeout(()=>res(got+' из 40','Остальные перья унёс ветер',perya),1000)}},1000)}}
+function start(){perya()}
+start();
+</script></body></html>
