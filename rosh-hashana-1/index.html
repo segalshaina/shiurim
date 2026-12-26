@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חידון ראש השנה פרק א</title>
+<meta name="claude:search" content="משחק שאלות לחזרה על משנה, מסכת ראש השנה פרק א, משניות א עד ט. שאלות אמריקאיות שנבדקות מיד ושאלות פתוחות בסגנון בגרות עם תשובה לבדיקה עצמית, נקודות ורצף. רקע לילה כחול ירקרק עם ירח חדש, כרטיס שאלה לבן.">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Noto+Sans+Hebrew:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08191d);--card:light-dark(#ffffff,#10282e);--ink:light-dark(#0f2328,#e9f1f1);--soft:light-dark(#4f666b,#a3b9bd);--line:light-dark(#cfdcde,#29464d);--band:#0d3a42;--moon:#f4f1e4;--acc:#ff6b4a;--ok:light-dark(#0c7a52,#41d39a);--okbg:light-dark(#e3f6ee,#0f3a2c);--bad:light-dark(#c22f29,#ff8077);--badbg:light-dark(#fdeceb,#3d1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans Hebrew",Arial,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 18px;position:relative;overflow:hidden}
+header svg{position:absolute;left:max(4vw,10px);top:10px;width:110px;height:110px;opacity:.95}
+h1{font:400 clamp(30px,6vw,48px)/1.05 "Suez One",serif;margin:0 0 6px;padding-left:120px}
+header p{margin:0 0 14px;color:#cfe3e6;padding-left:120px;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px "Noto Sans Hebrew",sans-serif;min-height:40px;padding:6px 12px;border:2px solid #5d8d95;background:transparent;color:#fff;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--moon);color:var(--band);border-color:var(--moon)}
+.chip:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kinds{margin-top:10px}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-weight:600}
+.stat{border:2px solid var(--line);padding:4px 12px}
+.stat b{color:var(--acc);font-size:20px}
+.bar{height:8px;background:var(--line);margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.card{border:2px solid var(--ink);background:var(--card);padding:clamp(16px,4vw,28px)}
+.tag{display:inline-block;background:var(--band);color:#fff;font-size:14px;padding:2px 10px;margin-bottom:10px}
+.kind{color:var(--soft);font-size:14px;margin-inline-start:8px}
+.q{font:800 clamp(20px,3.6vw,25px)/1.4 "Noto Sans Hebrew",sans-serif;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{font:600 17px/1.4 "Noto Sans Hebrew",sans-serif;text-align:right;min-height:52px;padding:10px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:12px 14px;border-inline-start:6px solid var(--ok);background:var(--okbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb strong{display:block;font-size:18px}
+textarea{width:100%;min-height:110px;font:16px/1.5 "Noto Sans Hebrew",sans-serif;padding:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.ans{margin-top:14px;padding:12px 14px;border:2px dashed var(--band);background:light-dark(#eef6f7,#0c2f36)}
+.ans h3{margin:0 0 6px;font-size:16px;color:var(--soft)}
+.ans ul{margin:0;padding-inline-start:20px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:800 17px "Noto Sans Hebrew",sans-serif;min-height:48px;padding:8px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.end{text-align:center}
+.big{font:400 clamp(48px,12vw,80px)/1 "Suez One",serif;color:var(--acc);margin:6px 0}
+.miss{text-align:right;margin-top:18px}
+.miss li{margin-bottom:10px}
+.note{color:var(--soft);font-size:14px;margin-top:22px}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+@media(max-width:520px){header svg{width:70px;height:70px}h1,header p{padding-left:70px}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="cr"><rect width="100" height="100" fill="#fff"/><circle cx="62" cy="42" r="34" fill="#000"/></mask></defs><circle cx="48" cy="50" r="36" fill="#f4f1e4" mask="url(#cr)"/><circle cx="86" cy="18" r="2.5" fill="#f4f1e4"/><circle cx="76" cy="82" r="2" fill="#f4f1e4"/><circle cx="12" cy="14" r="1.8" fill="#f4f1e4"/></svg>
+<h1>ראש השנה, פרק א</h1>
+<p>חזרה למבחן: משניות א עד ט, אמריקאיות ושאלות בגרות פתוחות.</p>
+<div class="row" id="chips"></div>
+<div class="row kinds" id="kinds"></div>
+</header>
+<main>
+<div class="stats"><span class="stat">נקודות <b id="pts">0</b></span><span class="stat">רצף <b id="streak">0</b></span><span class="stat" id="pos"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<div id="stage"></div>
+<p class="note">שאלה פתוחה: לענות בעל פה או בכתב, לפתוח את התשובה ולסמן ביושר אם ידעת. השאלות לפי המחברת, וחלק מהן לפי שאלות חזרה ממאגר "משנה לשנה".</p>
+</main>
+<script>
+{
+const M={'א':'ארבעה ראשי שנים','ב':'ארבעה זמני דין','ג':'השלוחים','ד':'חילול שבת','ז':'קרובים בעדות','ח':'הפסולים','ט':'בדרך לבית הדין'};
+const Q=[
+{m:'א',t:'mc',q:`כמה ראשי שנים מונה המשנה?`,a:`ארבעה`,o:[`שלושה`,`שניים`,`שבעה`]},
+{m:'א',t:'mc',q:`א׳ בניסן הוא ראש השנה ל...`,a:`מלכים ולרגלים`,o:[`שמיטין ויובלות`,`מעשר בהמה`,`אילן`]},
+{m:'א',t:'mc',q:`א׳ באלול הוא ראש השנה ל...`,a:`מעשר בהמה (לפי תנא קמא)`,o:[`רגלים`,`ירקות`,`מלכי אומות העולם`]},
+{m:'א',t:'mc',q:`א׳ בתשרי הוא ראש השנה ל...`,a:`שנים, שמיטין, יובלות, נטיעה וירקות`,o:[`מלכי ישראל ורגלים`,`אילנות בלבד`,`מעשר בהמה לפי כולם`]},
+{m:'א',t:'mc',q:`ממתי סופרים את שנות המלכות של מלכי ישראל?`,a:`מא׳ בניסן`,o:[`מא׳ בתשרי`,`מהיום שהמלך התמנה`,`מט״ו בשבט`]},
+{m:'א',t:'mc',q:`ממתי סופרים את שנות המלכות של מלכי אומות העולם?`,a:`מא׳ בתשרי`,o:[`מא׳ בניסן`,`מא׳ באלול`,`מיום ההולדת של המלך`]},
+{m:'א',t:'mc',q:`מלך ישראל התמנה בכ״ט באדר. מתי מתחילה השנה השנייה למלכותו?`,a:`בא׳ בניסן, יום אחד אחרי שהתמנה`,o:[`בכ״ט באדר בשנה הבאה`,`בא׳ בתשרי`,`אחרי 12 חודשים מלאים`],ex:`ניסן הוא ראש השנה למלכים, ולכן גם יום אחד באדר נחשב שנה שלמה.`},
+{m:'א',t:'open',q:`למה צריך לדעת מתי מתחילה שנה חדשה למלכות? מה זה שטר מוקדם?`,ans:[`בשטרות כתבו את התאריך לפי שנות המלך.`,`כך יודעים אם התאריך בשטר נכון.`,`שטר מוקדם, שהתאריך שלו מוקדם מהזמן האמיתי, פסול.`]},
+{m:'א',t:'open',q:`מאיזה פסוק לומדים שמלכי ישראל מונים מניסן? מה ההוכחה?`,ans:[`"ויהי בשמונים שנה וארבע מאות שנה לצאת בני ישראל מארץ מצרים... בחודש זיו הוא החודש השני למלוך שלמה".`,`הפסוק מחבר את שנות המלכות של שלמה ליציאת מצרים, שהייתה בניסן.`]},
+{m:'א',t:'mc',q:`מה הכוונה "ראש השנה לרגלים"?`,a:`לעניין בל תאחר: מי שנדר צריך לקיים לפני שעוברים שלושה רגלים`,o:[`מתי מתחילים לספור את העומר`,`מתי עולים לרגל בפעם הראשונה בשנה`,`מתי מותר להתחיל לבנות סוכה`]},
+{m:'א',t:'mc',q:`מה סדר הרגלים לפי המשנה?`,a:`פסח, שבועות, סוכות`,o:[`סוכות, פסח, שבועות`,`ראש השנה, סוכות, פסח`,`שבועות, סוכות, פסח`]},
+{m:'א',t:'mc',q:`"עובר בבל תאחר רק אם עברו שלושה רגלים כסדרן, ומתחילים מפסח". מי אמר?`,a:`רבי שמעון`,o:[`חכמים`,`בית הלל`,`רבי יוסי`],ex:`חכמים: מספיק שעברו שלושה רגלים מזמן הנדר, לא משנה איזה רגל ראשון. ההלכה כחכמים.`},
+{m:'א',t:'open',q:`הציגי את המחלוקת על ראש השנה למעשר בהמה, ואת המקור של רבי אלעזר ורבי שמעון.`,ans:[`תנא קמא: בא׳ באלול.`,`רבי אלעזר ורבי שמעון: בא׳ בתשרי.`,`הם לומדים מ"עשר תעשר": שני מעשרות, מעשר בהמה ומעשר תבואה, ולשניהם אותו ראש שנה.`,`זה חשוב כי אסור לעשר מבהמות של שנה אחת על בהמות של שנה אחרת.`]},
+{m:'א',t:'mc',q:`כמה שנים פירות של עץ חדש אסורים באכילה (ערלה)?`,a:`שלוש שנים`,o:[`שנה אחת`,`שבע שנים`,`ארבע שנים`],ex:`השנים נספרות מא׳ בתשרי, ולכן עץ שניטע 44 יום לפני ראש השנה כבר נחשב שנה.`},
+{m:'א',t:'mc',q:`"ולירקות" בא׳ בתשרי, לעניין מה?`,a:`מעשר: לא מעשרים מירקות של שנה אחת על ירקות של שנה אחרת`,o:[`ברכה על ירקות חדשים`,`מותר לקטוף ירקות רק מתשרי`,`שמיטה של ירקות בלבד`]},
+{m:'א',t:'mc',q:`"ראש השנה לאילן בא׳ בשבט". מי אמר?`,a:`בית שמאי`,o:[`בית הלל`,`חכמים`,`רבי שמעון`],ex:`בית הלל אומרים בט״ו בשבט, וכך ההלכה.`},
+{m:'א',t:'open',q:`למה ראש השנה לאילן הוא דווקא בשבט?`,ans:[`בזמן הזה כבר ירדו רוב הגשמים של השנה.`,`העצים מתחילים לחנוט פרי חדש, ופרי שחנט אחרי ט״ו בשבט שייך לשנה החדשה לעניין מעשר.`]},
+{m:'ב',t:'mc',q:`בפסח העולם נידון על...`,a:`התבואה`,o:[`המים`,`פירות האילן`,`כל המעשים`]},
+{m:'ב',t:'mc',q:`בעצרת (שבועות) העולם נידון על...`,a:`פירות האילן`,o:[`התבואה`,`המים`,`הבהמות`]},
+{m:'ב',t:'mc',q:`בחג (סוכות) העולם נידון על...`,a:`המים`,o:[`התבואה`,`פירות האילן`,`הבריאות`]},
+{m:'ב',t:'mc',q:`מה הפירוש של "כבני מרון"?`,a:`כמו כבשים שהרועה מעביר בפתח צר אחד אחד, כדי לספור אותם`,o:[`כמו מלאכים שעומדים בשורה`,`כמו תלמידים שלומדים ביחד`,`כמו חיילים שהולכים בקבוצה גדולה`],ex:`ה׳ דן כל אחד לבד. יש מפרשים גם: כמו חיילים של מלך.`},
+{m:'ב',t:'mc',q:`מה מוסיף הפסוק "היוצר יחד ליבם"?`,a:`אף שעוברים אחד אחד, ה׳ רואה את כולם במבט אחד, ויודע מחשבות ומעשים`,o:[`שכולם נידונים ביחד בלי הבדל`,`שרק הצדיקים עוברים לפניו`,`שהדין הוא רק על הלב ולא על המעשים`]},
+{m:'ב',t:'open',q:`איזה קרבן או מנהג מתאים לכל זמן דין (פסח, שבועות, סוכות)?`,ans:[`פסח: מביאים את העומר מהשעורים, כדי שתתברך התבואה.`,`שבועות: מביאים את שתי הלחם מהחיטים, כדי שיתברכו פירות האילן.`,`סוכות: מנסכים מים על המזבח, כדי שיתברכו הגשמים.`]},
+{m:'ג',t:'mc',q:`מה היה התפקיד של השלוחים?`,a:`להודיע למקומות רחוקים באיזה יום בית הדין קידש את החודש`,o:[`להעיד בבית הדין שראו את הלבנה`,`לתקוע בשופר בראש חודש`,`לאסוף כסף לקרבנות`]},
+{m:'ג',t:'mc',q:`על כמה חודשים יצאו השלוחים (כשאין בית מקדש)?`,a:`שישה`,o:[`כל שנים עשר`,`שניים`,`ארבעה`],ex:`ניסן, אב, אלול, תשרי, כסלו ואדר.`},
+{m:'ג',t:'mc',q:`על אב יוצאים השלוחים מפני...`,a:`התענית (תשעה באב)`,o:[`הפסח`,`ראש השנה`,`תקנת המועדות`]},
+{m:'ג',t:'mc',q:`על אלול יוצאים השלוחים מפני...`,a:`ראש השנה`,o:[`התענית`,`חנוכה`,`תקנת הקרבן`],ex:`כדי לדעת מתי חל ראש השנה. ברוב השנים אלול הוא 29 יום.`},
+{m:'ג',t:'mc',q:`על תשרי יוצאים השלוחים מפני...`,a:`תקנת המועדות: לדעת מתי יום כיפור וסוכות`,o:[`ראש השנה`,`התענית`,`פורים`]},
+{m:'ג',t:'mc',q:`על כסלו ועל אדר יוצאים מפני...`,a:`חנוכה ופורים`,o:[`ט״ו בשבט ופסח`,`התענית והמועדות`,`ראש חודש והקרבן`]},
+{m:'ג',t:'mc',q:`האם השלוחים יצאו לדרך בשבת?`,a:`לא, השלוחים לא חיללו שבת`,o:[`כן, תמיד`,`כן, רק בניסן`,`רק אם הדרך קצרה`],ex:`את השבת מחללים העדים, כדי להגיע לבית הדין (משנה ד), לא השלוחים.`},
+{m:'ג',t:'open',q:`על איזה חודש נוסף יצאו השלוחים כשבית המקדש היה קיים, ולמה?`,ans:[`על אייר, בגלל פסח שני (י״ד באייר).`,`כדי שמי שהיה טמא או בדרך רחוקה בפסח יוכל להקריב אז.`]},
+{m:'ד',t:'mc',q:`על אילו שני חודשים מותר לעדים לחלל שבת כדי להעיד?`,a:`ניסן ותשרי`,o:[`אלול ותשרי`,`כסלו ואדר`,`אב ואלול`]},
+{m:'ד',t:'open',q:`למה דווקא על ניסן ותשרי מחללים שבת?`,ans:[`כי בהם השלוחים יוצאים לסוריא,`,`ובהם קובעים את המועדות: פסח בניסן, ויום כיפור וסוכות בתשרי.`]},
+{m:'ד',t:'mc',q:`בזמן בית המקדש, על כמה חודשים חיללו שבת, ולמה?`,a:`על כל החודשים, מפני תקנת הקרבן של ראש חודש`,o:[`רק על ניסן ותשרי, מפני המועדות`,`על שישה חודשים, מפני השלוחים`,`על אף חודש`]},
+{m:'ז',t:'mc',q:`אב ובנו ראו את החודש. מה הדין לפי חכמים?`,a:`שניהם הולכים, ואם אחד ייפסל, השני יצטרף לעד אחר`,o:[`רק האב הולך`,`הם מצטרפים יחד לשני עדים`,`אסור לשניהם ללכת`]},
+{m:'ז',t:'mc',q:`מי אומר שקרובים כשרים לעדות החודש?`,a:`רבי שמעון`,o:[`חכמים`,`רבי יוסי`,`בית שמאי`],ex:`הוא לומד מ"החודש הזה לכם", שנאמר למשה ולאהרן, שהיו אחים. ההלכה כחכמים: קרובים פסולים.`},
+{m:'ז',t:'open',q:`מה קרה במעשה בטוביה הרופא? את מי פסלו הכהנים, את מי פסל בית הדין, ולמה?`,ans:[`טוביה הרופא, בנו ועבדו המשוחרר ראו את החודש בירושלים.`,`הכהנים קיבלו אותו ואת בנו ופסלו את העבד: הם סברו שקרובים כשרים, והעבד פסול כי אינו מיוחס.`,`בית הדין קיבל אותו ואת העבד ופסל את הבן, כי אב ובנו קרובים.`,`ההלכה כמו בית הדין.`]},
+{m:'ח',t:'mc',q:`מי מאלה פסול לעדות לפי משנה ח?`,a:`מפריחי יונים`,o:[`אב ובנו`,`עבד משוחרר`,`מי שגר רחוק מירושלים`]},
+{m:'ח',t:'mc',q:`מה זה "מפריחי יונים"?`,a:`הימורים: מי שהיונה שלו עפה גבוה יותר או מגיעה ראשונה זוכה בכסף`,o:[`מגדלי יונים לקרבן`,`מי ששולחים מכתבים עם יונים`,`ציידי ציפורים`]},
+{m:'ח',t:'mc',q:`מה זה "סוחרי שביעית"?`,a:`מי שסוחרים בפירות שנת השמיטה ומרוויחים מהם`,o:[`מי שמוכרים רק ביום השביעי`,`מי שעובדים את האדמה בשמיטה`,`סוחרים שנוסעים שבעה ימים`]},
+{m:'ח',t:'mc',q:`למה משחק בקוביא נחשב דבר אסור?`,a:`המפסיד לא נותן את הכסף באמת מרצונו, וזה דומה לגזל`,o:[`כי משחקים בשבת`,`כי זה משחק של ילדים`,`כי הקוביות עשויות מעצם`]},
+{m:'ח',t:'open',q:`מנִי את הפסולים לעדות במשנה ח. מה המשותף לכולם?`,ans:[`משחק בקוביא, מלווה ברבית, מפריחי יונים, סוחרי שביעית.`,`כולם מוכנים לעבור על איסור כדי להרוויח כסף.`,`לכן חוששים שיקבלו כסף גם כדי להעיד עדות שקר.`]},
+{m:'ט',t:'mc',q:`מי שראה את החודש ואינו יכול ללכת, מה עושים?`,a:`מוליכים אותו על חמור, ואפילו במיטה`,o:[`שולחים במקומו אדם אחר`,`הוא כותב מכתב לבית הדין`,`הוא מחכה למוצאי שבת`]},
+{m:'ט',t:'mc',q:`"ואם צודה להם" (מחכים להם שודדים בדרך). מה מותר?`,a:`לקחת מקלות ביד כדי להגן על עצמם`,o:[`לחזור הביתה`,`לשלוח רק עד אחד`,`לחכות עד הבוקר`]},
+{m:'ט',t:'mc',q:`הדרך רחוקה. מה מותר לעדים לקחת בשבת?`,a:`אוכל לדרך`,o:[`כסף`,`בגדים להחלפה`,`נרות`]},
+{m:'ט',t:'open',q:`מאיזה פסוק לומדים שמותר לחלל שבת בשביל עדות החודש?`,ans:[`"אלה מועדי ה׳ מקראי קודש אשר תקראו אותם במועדם".`,`המועדים צריכים להיקבע בזמנם, ולכן מותר לעדים לחלל שבת כדי להגיע בזמן לבית הדין.`]}
+];
+const KINDS={all:'הכול',mc:'אמריקאיות',open:'שאלות בגרות פתוחות'};
+const h=window.claude?.hot;
+const $=id=>document.getElementById(id);
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S;
+function deal(ids){S.list=mix(ids).map(i=>({i,o:Q[i].t==='mc'?mix([Q[i].a,...Q[i].o]):null,r:null,open:false}));S.at=0;S.pts=0;S.streak=0;draw()}
+function pool(){return Q.map((q,i)=>i).filter(i=>S.pick.includes(Q[i].m)&&(S.kind==='all'||Q[i].t===S.kind))}
+function fresh(){S={pick:Object.keys(M),kind:'all',list:[],at:0,pts:0,streak:0,note:{}};deal(pool())}
+function chips(){
+ $('chips').innerHTML=Object.keys(M).map(k=>`<button class="chip" data-m="${k}" aria-pressed="${S.pick.includes(k)}">משנה ${k}: ${M[k]}</button>`).join('');
+ $('kinds').innerHTML=Object.keys(KINDS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${S.kind===k}">${KINDS[k]}</button>`).join('');
+}
+function ok(it){const q=Q[it.i];return q.t==='mc'?it.r===q.a:it.r==='yes'}
+function draw(){
+ chips();
+ const n=S.list.length,done=S.list.filter(x=>x.r!==null).length;
+ $('pts').textContent=S.pts;$('streak').textContent=S.streak;
+ $('pos').textContent=n?`שאלה ${Math.min(S.at+1,n)} מתוך ${n}`:'';
+ $('bar').style.width=(n?done/n*100:0)+'%';
+ const st=$('stage');
+ if(!n){st.innerHTML=`<div class="card"><p class="q">אין שאלות בבחירה הזאת. אפשר לבחור עוד משניות למעלה.</p></div>`;return}
+ if(S.at>=n){
+  const good=S.list.filter(ok).length,bad=S.list.filter(x=>!ok(x));
+  const msg=good===n?'מושלם! מוכנה למבחן.':good/n>=.75?'יפה מאוד! עוד חזרה קטנה על מה שפספסת.':'כדאי לעבור שוב על הטעויות, ואז עוד סבב.';
+  st.innerHTML=`<div class="card end pop"><p class="tag">סוף הסבב</p><div class="big">${good} / ${n}</div><p class="q">${msg}</p><p>נקודות: ${S.pts}</p>
+  <div class="btns" style="justify-content:center">${bad.length?`<button class="btn" id="redo">לחזור רק על הטעויות (${bad.length})</button>`:''}<button class="btn alt" id="again">סבב חדש</button></div>
+  ${bad.length?`<div class="miss"><h3>מה לחזור עליו:</h3><ul>${bad.map(x=>{const q=Q[x.i];return `<li><b>${q.q}</b><br>${q.t==='mc'?q.a:q.ans.join(' ')}</li>`}).join('')}</ul></div>`:''}</div>`;
+  return;
+ }
+ const it=S.list[S.at],q=Q[it.i];
+ let body='';
+ if(q.t==='mc'){
+  body=`<div class="opts">${it.o.map((o,j)=>{let c='';if(it.r!==null){if(o===q.a)c='ok';else if(o===it.r)c='bad'}return `<button class="opt ${c}" data-j="${j}" ${it.r!==null?'disabled':''}>${o}</button>`}).join('')}</div>`;
+  if(it.r!==null){const g=it.r===q.a;body+=`<div class="fb ${g?'':'no'} pop"><strong>${g?'נכון!':'לא נכון'}</strong>${g?'':'התשובה: '+q.a+'. '}${q.ex||''}</div>`}
+ }else{
+  body=`<label for="t${it.i}" class="kind">התשובה שלך (לא חובה לכתוב):</label><textarea id="t${it.i}">${(S.note[it.i]||'').replace(/</g,'&lt;')}</textarea>`;
+  if(!it.open)body+=`<div class="btns"><button class="btn" id="show">להראות את התשובה</button></div>`;
+  else{
+   body+=`<div class="ans"><h3>מה צריך להופיע בתשובה:</h3><ul>${q.ans.map(a=>`<li>${a}</li>`).join('')}</ul></div>`;
+   if(it.r===null)body+=`<div class="btns"><button class="btn good" id="yes">ידעתי</button><button class="btn no" id="no">עוד לא</button></div>`;
+   else body+=`<div class="fb ${it.r==='yes'?'':'no'}"><strong>${it.r==='yes'?'כל הכבוד!':'נחזור על זה בסוף'}</strong></div>`;
+  }
+ }
+ st.innerHTML=`<div class="card"><span class="tag">משנה ${q.m}: ${M[q.m]}</span><span class="kind">${q.t==='mc'?'אמריקאית':'שאלת בגרות פתוחה'}</span><p class="q">${q.q}</p>${body}
+ <div class="btns">${S.at>0?`<button class="btn alt" id="prev">הקודמת</button>`:''}${it.r!==null?`<button class="btn" id="next">${S.at===n-1?'לסיום':'השאלה הבאה'}</button>`:`<button class="btn alt" id="skip">לדלג</button>`}</div></div>`;
+}
+function score(it){if(ok(it)){S.streak++;S.pts+=10+(S.streak>=3?5:0)}else S.streak=0}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.m){const m=b.dataset.m;S.pick=S.pick.includes(m)?S.pick.filter(x=>x!==m):[...S.pick,m];deal(pool());return}
+ if(b.dataset.k){S.kind=b.dataset.k;deal(pool());return}
+ const it=S.list[S.at];
+ if(b.dataset.j!==undefined&&it&&it.r===null){it.r=it.o[+b.dataset.j];score(it);draw();return}
+ switch(b.id){
+  case 'show':it.open=true;break;
+  case 'yes':it.r='yes';score(it);break;
+  case 'no':it.r='no';score(it);break;
+  case 'next':S.at++;break;
+  case 'prev':S.at--;break;
+  case 'skip':S.list.push(S.list.splice(S.at,1)[0]);break;
+  case 'redo':{const ids=S.list.filter(x=>!ok(x)).map(x=>x.i);deal(ids);return}
+  case 'again':deal(pool());return;
+  default:return;
+ }
+ draw();
+});
+document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){S.note[e.target.id.slice(1)]=e.target.value}});
+function start(d){if(d&&d.list&&d.pick){S=d;S.note=S.note||{};draw()}else fresh()}
+h?.snapshot?.(()=>S);
+if(h?.ready)h.ready(start);else start(h?.data??{});
+}
+</script>
+</body>
+</html>
