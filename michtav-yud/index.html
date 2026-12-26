@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<title>יש לך מכתב! · כיתה י'</title>
+<style>
+@font-face{font-family:Yarden;src:url(assets/yarden.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Samarin;src:url(assets/samarin-r.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Samarin;src:url(assets/samarin-b.woff2) format("woff2");font-weight:700}
+@font-face{font-family:DanaYad;src:url(assets/danayad.woff) format("woff")}
+:root{--purple:#6B4E9B;--navy:#2C2A5E;--peach:#FFC9A8;--cream:#FFF8F1;--lilac:#D9C8F2;--sky:#BFE0F5;--mint:#CDEBDD;--gold:#F6CE7A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Samarin,Arial,sans-serif;color:var(--navy);background:var(--cream);overflow-x:hidden;
+  background-image:radial-gradient(60% 45% at 100% 0%,#FFE3D2 0%,transparent 70%),radial-gradient(55% 45% at 0% 100%,#D3E9F6 0%,transparent 70%),radial-gradient(50% 40% at 0% 15%,#EBD9F0 0%,transparent 70%);
+  background-attachment:fixed}
+.grid{position:fixed;inset:0;pointer-events:none;opacity:.45;
+  background-image:linear-gradient(#E9DDF3 1px,transparent 1px),linear-gradient(90deg,#E9DDF3 1px,transparent 1px);background-size:26px 26px}
+.screen{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px}
+.hidden{display:none!important}
+.logo{width:min(220px,58vw);display:block;margin:0 auto 6px}
+
+/* lock card */
+.lock{position:relative;width:min(420px,100%);background:#FFFDF9;border:2px solid var(--purple);box-shadow:8px 8px 0 var(--peach);padding:34px 26px 28px;text-align:center}
+.lock h1{font-family:Yarden;font-weight:700;font-size:44px;line-height:1.1;color:var(--purple);display:inline-block;position:relative;padding:0 10px}
+.lock h1::before{content:"";position:absolute;inset:42% -2px 4% -2px;background:var(--peach);z-index:-1;transform:rotate(-1.5deg)}
+.lock h1 span{position:relative}
+.lock .ru{font-size:15px;color:var(--purple);opacity:.8;margin-top:4px}
+.lock p.lead{margin:18px 0 18px;font-size:17px;line-height:1.6}
+.lock p.lead small{display:block;font-size:14px;opacity:.75}
+.lock input{width:100%;font:inherit;font-size:22px;text-align:center;letter-spacing:2px;padding:12px;border:2px solid var(--navy);background:var(--cream);color:var(--navy);direction:ltr;outline:none;border-radius:0}
+.lock input:focus{box-shadow:0 0 0 4px var(--lilac)}
+.btn{margin-top:14px;width:100%;font:inherit;font-weight:700;font-size:20px;padding:12px;border:0;background:var(--navy);color:var(--cream);cursor:pointer;border-radius:0;box-shadow:4px 4px 0 var(--purple);transition:transform .15s}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--purple)}
+.btn small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.err{min-height:44px;margin-top:12px;font-size:15px;color:#B23A48;line-height:1.4}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.dood{position:absolute;pointer-events:none}
+.dood img{width:100%;display:block;position:relative}
+.dood::before{content:"";position:absolute;width:70%;height:70%;left:18%;top:20%;border-radius:50%;background:var(--c,var(--peach));opacity:.85}
+.d1{width:78px;top:-40px;left:-26px;transform:rotate(-12deg);--c:var(--sky)}
+.d2{width:60px;bottom:-28px;right:-20px;transform:rotate(10deg);--c:var(--peach)}
+.d3{width:50px;top:-24px;right:20px;transform:rotate(8deg);--c:var(--gold)}
+
+/* envelope */
+.env-wrap{text-align:center}
+.env{position:relative;width:min(340px,86vw);aspect-ratio:1.45;margin:0 auto;cursor:pointer;perspective:900px}
+.env .back{position:absolute;inset:0;background:var(--lilac);border:2px solid var(--purple)}
+.env .paper{position:absolute;z-index:1;left:7%;right:7%;top:8%;bottom:6%;background:#FFFDF9;border:2px solid var(--purple);transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s;
+  background-image:linear-gradient(#EFE6F6 1px,transparent 1px);background-size:100% 16px}
+.env .front{position:absolute;inset:0;z-index:2;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);background:#E6DAF6;border:2px solid var(--purple)}
+.env .front::after{content:"";position:absolute;inset:0;background:linear-gradient(to top left,transparent 49.6%,var(--purple) 49.8%,var(--purple) 50.4%,transparent 50.6%) right/50% 100% no-repeat,linear-gradient(to top right,transparent 49.6%,var(--purple) 49.8%,var(--purple) 50.4%,transparent 50.6%) left/50% 100% no-repeat}
+.env .flap{position:absolute;left:0;right:0;top:0;height:56%;transform-origin:top;transition:transform .5s ease;z-index:3}
+.env .flap::before{content:"";position:absolute;inset:0;background:var(--purple);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .flap::after{content:"";position:absolute;inset:2px 3px 3px;background:#CBB6EE;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:var(--peach);border:2px solid var(--purple);z-index:4;display:flex;align-items:center;justify-content:center;font-family:Yarden;font-size:20px;color:var(--purple);transition:opacity .3s}
+.env .to{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%) rotate(-2deg);z-index:4;font-family:Yarden;font-size:26px;color:var(--navy);background:var(--cream);border:2px solid var(--navy);padding:2px 16px;white-space:nowrap;box-shadow:4px 4px 0 var(--peach)}
+.hint{margin-top:44px!important}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env .back{z-index:0}
+.env.open .seal,.env.open .to{opacity:0}
+.env.open .paper{transform:translateY(-62%)}
+.hint{margin-top:22px;font-size:17px;color:var(--purple)}
+.hint small{display:block;font-size:13px;opacity:.75}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.035)}}
+
+/* letter */
+.letter-screen{justify-content:flex-start;padding-top:34px;padding-bottom:60px}
+.letter{position:relative;width:min(640px,100%);background:#FFFDF9;border:2px solid var(--purple);box-shadow:10px 10px 0 var(--lilac);padding:46px 28px 40px 28px;
+  background-image:linear-gradient(transparent 33px,#EFE6F6 33px,#EFE6F6 34px);background-size:100% 34px;background-position:0 30px;
+  animation:rise .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.letter::after{content:"";position:absolute;top:0;bottom:0;right:18px;width:2px;background:#F3B9A0;opacity:.8}
+.bsd{position:absolute;top:12px;right:30px;font-size:13px;color:var(--purple)}
+.letter .greet{font-family:Yarden;font-weight:700;font-size:36px;color:var(--purple);display:inline-block;position:relative;padding:0 8px;margin-bottom:6px;line-height:1.3}
+.letter .greet::before{content:"";position:absolute;inset:45% -4px 6% -4px;background:var(--peach);z-index:0;transform:rotate(-1deg)}
+.letter .greet span{position:relative}
+.letter .mazal{font-weight:700;font-size:21px;color:var(--purple)}
+.letter p{font-size:18.5px;line-height:34px;margin-bottom:34px}
+.letter p:last-of-type{margin-bottom:0}
+.letter p span{display:block;text-wrap:balance}
+.sign{margin-top:30px;font-family:DanaYad;font-size:34px;line-height:1.25;color:var(--purple);text-shadow:0 0 .8px var(--purple),0 0 .8px var(--purple)}
+.ps{position:relative;margin:44px 6px 0;background:#FCEFC9;border:2px solid var(--navy);padding:22px 20px 18px;box-shadow:6px 6px 0 var(--gold);transform:rotate(-.6deg)}
+.ps h3{font-family:Yarden;font-size:28px;color:var(--purple);margin-bottom:8px}
+.ps p{font-size:16.5px;line-height:28px;margin-bottom:18px}
+.ps p:last-child{margin-bottom:0}
+.ps p span{display:block;text-wrap:balance}
+.ldood{position:absolute;width:96px}
+.ldood::before{content:"";position:absolute;width:72%;height:72%;left:16%;top:18%;border-radius:50%;background:var(--c);opacity:.85}
+.ldood img{width:100%;display:block;position:relative}
+.ld1{top:-30px;left:-10px;transform:rotate(-10deg);--c:var(--peach)}
+.ld2{width:84px;--c:var(--sky);position:relative;display:block;margin:-60px 0 0 auto;margin-right:auto;margin-left:6px;transform:rotate(8deg)}
+.foot{margin-top:34px;text-align:center}
+.foot img{width:130px;opacity:.95}
+@media (max-width:480px){
+  .letter{padding:44px 20px 34px 16px}
+  .letter::after{right:10px}
+  .bsd{right:20px}
+  .letter .greet{font-size:31px}
+  .letter p{font-size:17px}
+  .ldood{width:76px}.ld2{width:68px}
+  .lock h1{font-size:38px}
+  .letter.ru{padding:44px 16px 34px 26px}
+  .letter.ru::after{left:12px}
+  .letter.ru .greet{font-size:28px}
+}
+/* russian letter */
+.letter.ru{font-family:"Balsamiq Sans",Arial,sans-serif;padding-left:40px}
+.letter.ru::after{right:auto;left:18px}
+.letter.ru .bsd{right:auto;left:30px}
+.letter.ru .greet{font-family:"Balsamiq Sans",sans-serif;font-weight:700;font-size:32px}
+.letter.ru .sign{font-family:Caveat,cursive;font-weight:600;font-size:36px;text-shadow:none}
+.letter.ru .ld1{left:auto;right:-10px;transform:rotate(10deg)}
+.letter.ru .ld2{margin-left:auto;margin-right:6px}
+.toggle{display:block;margin:0 0 18px auto;font:inherit;font-weight:700;font-size:15px;padding:8px 14px;border:2px solid var(--navy);background:var(--sky);color:var(--navy);cursor:pointer;border-radius:0;box-shadow:3px 3px 0 var(--purple)}
+.letter.ru .toggle{margin:0 auto 18px 0;font-family:Samarin,Arial,sans-serif}
+.letter:not(.ru) .toggle{font-family:"Balsamiq Sans",sans-serif}
+@media print{.grid{display:none}body{background:#fff}.letter{box-shadow:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+
+<section class="screen" id="s-lock">
+  <img class="logo" src="assets/logo.png" alt="ישש! זאת כיתה י'">
+  <form class="lock" id="f" autocomplete="off">
+    <div class="dood d1"><img src="assets/a03.png" alt=""></div>
+    <div class="dood d3"><img src="assets/a07.png" alt=""></div>
+    <div class="dood d2"><img src="assets/a06.png" alt=""></div>
+    <h1><span>יש לך מכתב!</span></h1>
+    <div class="ru" dir="ltr">У тебя есть письмо!</div>
+    <p class="lead">מכתב אישי מחכה רק לך.<br>מקלידות את הסיסמה שקיבלת בפרטי:
+      <small dir="ltr">Введи пароль, который пришёл тебе в личку:</small></p>
+    <input id="pw" type="text" inputmode="text" autocapitalize="none" spellcheck="false" placeholder="••••••" aria-label="סיסמה">
+    <button class="btn" id="go" type="submit">לפתוח את המכתב<small dir="ltr">Открыть письмо</small></button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+</section>
+
+<section class="screen hidden" id="s-env">
+  <div class="env-wrap">
+    <div class="env pulse" id="env" role="button" tabindex="0" aria-label="לפתוח את המעטפה">
+      <div class="back"></div>
+      <div class="paper"></div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">ישש!</div>
+      <div class="to" id="to"></div>
+    </div>
+    <div class="hint" id="hint">לוחצות על המעטפה<small dir="ltr">Нажми на конверт</small></div>
+  </div>
+</section>
+
+<section class="screen letter-screen hidden" id="s-letter">
+  <article class="letter" id="letter"></article>
+  <div class="foot"><img src="assets/logo.png" alt="ישש! זאת כיתה י'"></div>
+</section>
+
+<script src="letters.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const norm = (p) => p.trim().toLowerCase().replace(/\s+/g, "");
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let data = null;
+
+async function unlock(pass) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(pass)), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb64(SALT), iterations: ITER, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  for (const L of LETTERS) {
+    try {
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(L.i) }, key, unb64(L.c));
+      return JSON.parse(new TextDecoder().decode(plain));
+    } catch (e) {}
+  }
+  return null;
+}
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const v = $("pw").value;
+  if (!norm(v)) { $("pw").focus(); return; }
+  $("go").disabled = true; $("err").textContent = "רגע, פותחת...";
+  data = await unlock(v);
+  $("go").disabled = false;
+  if (!data) {
+    $("err").innerHTML = "הסיסמה לא נכונה. אפשר לבדוק ולנסות שוב.<br><small dir=ltr>Пароль неверный, попробуй ещё раз.</small>";
+    $("f").classList.remove("shake"); void $("f").offsetWidth; $("f").classList.add("shake");
+    return;
+  }
+  $("err").textContent = "";
+  $("to").textContent = data.lang === "ru" ? data.ru.to : "ל" + data.name;
+  $("s-lock").classList.add("hidden");
+  $("s-env").classList.remove("hidden");
+});
+
+function openEnv() {
+  const env = $("env");
+  if (env.classList.contains("open")) return;
+  env.classList.remove("pulse"); env.classList.add("open"); $("hint").style.visibility = "hidden";
+  setTimeout(showLetter, 1500);
+}
+$("env").addEventListener("click", openEnv);
+$("env").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openEnv(); });
+
+function para(lines) { return "<p>" + lines.map((l) => `<span>${esc(l)}</span>`).join("") + "</p>"; }
+
+function render(lang) {
+  const d = data, ru = lang === "ru", b = ru ? d.ru.body : d.body, sign = ru ? d.ru.sign : d.sign;
+  const el = $("letter");
+  el.className = "letter" + (ru ? " ru" : "");
+  el.dir = ru ? "ltr" : "rtl"; el.lang = ru ? "ru" : "he";
+  let h = `<div class="bsd">${ru ? "СБП" : 'בס"ד'}</div>`;
+  h += `<div class="ldood ld1"><img src="assets/${d.doodles[0]}.png" alt=""></div>`;
+  if (d.ru && d.lang !== "ru") h += ru ? `<button class="toggle" dir="rtl" onclick="render('he')">לקרוא בעברית</button>` : `<button class="toggle" dir="ltr" onclick="render('ru')">Читать по-русски</button>`;
+  h += `<div class="greet"><span>${esc(b[0][0])}</span></div>`;
+  h += `<p class="mazal"><span>${esc(b[1][0])}</span></p>`;
+  h += b.slice(2).map(para).join("");
+  h += `<div class="sign">${sign.map(esc).join("<br>")}</div>`;
+  h += `<div class="ldood ld2"><img src="assets/${d.doodles[1]}.png" alt=""></div>`;
+  if (d.ps && !ru) h += `<div class="ps"><h3>נ.ב.</h3>${d.ps.map(para).join("")}</div>`;
+  el.innerHTML = h;
+}
+
+function showLetter() {
+  render(data.lang === "ru" ? "ru" : "he");
+  $("s-env").classList.add("hidden");
+  $("s-letter").classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
