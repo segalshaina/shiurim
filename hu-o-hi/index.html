@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הוּא אוֹ הִיא? מִשְׂחַק תִּרְגּוּל</title>
+<meta name="theme-color" content="#9B7BE8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1b2b;--m:#5B8DEF;--md:#1E2F78;--ml:#E8EEFF;--f:#FF6FA5;--fd:#8A1B4A;--fl:#FFE9F1;--p:#9B7BE8;--pd:#43287A;--pl:#F1EAFD}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Varela Round',sans-serif;color:var(--ink);background:#F7F3FF;
+ background-image:repeating-conic-gradient(from 0deg at 50% 30%,#EFE7FD 0 9deg,#F7F3FF 9deg 18deg);background-attachment:fixed}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.app{max-width:460px;margin:0 auto;padding:12px 14px 28px;min-height:100vh;position:relative}
+.bsd{position:absolute;top:8px;right:12px;font-size:12px;color:#666}
+.scr{display:none}.scr.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:block;width:100%;border:3px solid var(--ink);background:#fff;box-shadow:5px 5px 0 var(--ink);padding:12px 14px;font-size:18px;transition:transform .08s,box-shadow .08s;text-align:center}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pr{background:var(--p);color:#fff;font-family:Rubik;font-weight:900}
+.hb{font-family:Rubik;font-weight:900}
+
+/* תפריט */
+.logo{display:block;width:84%;margin:26px auto 4px;filter:drop-shadow(0 6px 10px rgba(67,40,122,.18))}
+.sub{text-align:center;font-family:Rubik;font-weight:700;font-size:18px;color:var(--pd);margin:0 0 20px}
+.lvl{position:relative;display:flex;align-items:center;gap:12px;text-align:right;margin-bottom:16px;padding:12px}
+.lvl .no{flex:none;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-family:Rubik;font-weight:900;font-size:26px;color:#fff;border:3px solid var(--ink);background:var(--p)}
+.lvl:nth-of-type(1) .no{background:linear-gradient(to top right,var(--f) 50%,var(--m) 50%)}
+.lvl:nth-of-type(2) .no{background:var(--f)}
+.lvl:nth-of-type(3) .no{background:var(--m)}
+.lvl .t{font-family:Rubik;font-weight:900;font-size:20px;line-height:1.25}
+.lvl .d{font-size:15px;color:#555;margin-top:2px}
+.lvl .best{font-size:13px;color:var(--pd);margin-top:4px}
+.row{display:flex;gap:12px;margin-top:8px}
+.row .btn{font-size:16px;padding:10px}
+.snd{display:flex;align-items:center;justify-content:center;gap:6px}
+.snd svg{width:20px;height:20px}
+
+/* משחק */
+.bar{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.x{flex:none;width:40px;height:40px;border:3px solid var(--ink);background:#fff;font-size:22px;line-height:1;padding:0;box-shadow:3px 3px 0 var(--ink)}
+.prog{flex:1;display:flex;gap:3px;direction:rtl}
+.prog i{flex:1;height:12px;border:2px solid var(--ink);background:#fff}
+.prog i.ok{background:var(--p)}.prog i.no{background:#C9C2D9}.prog i.cur{background:var(--pl)}
+.cnt{flex:none;font-family:Rubik;font-weight:700;font-size:14px;text-align:left}
+
+.card{--a:var(--p);--d:var(--pd);--l:var(--pl);border:7px solid var(--a);background:#fff;box-shadow:6px 6px 0 var(--ink);outline:3px solid var(--ink);outline-offset:0;margin:0 3px;transition:transform .18s ease-in}
+.card.m{--a:var(--m);--d:var(--md);--l:var(--ml)}
+.card.f{--a:var(--f);--d:var(--fd);--l:var(--fl)}
+.card.flip{transform:scaleX(0)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--a);color:#fff;padding:6px 10px 8px;min-height:58px}
+.fam{font-family:Rubik;font-weight:900;font-size:20px;line-height:1.2}
+.fr{font-family:Rubik;font-weight:700;font-size:15px;opacity:.95;margin-top:2px}
+.tag{flex:none;background:#fff;color:var(--d);font-family:Rubik;font-weight:900;font-size:17px;padding:3px 10px 5px;border:2px solid var(--ink)}
+.tag:empty{display:none}
+.pic{height:190px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(from 0deg at 50% 50%,var(--l) 0 9deg,#fff 9deg 18deg)}
+.pic img{max-height:165px;max-width:78%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.word{font-family:Rubik;font-weight:900;font-size:46px;text-align:center;color:var(--d);line-height:1.25;margin-top:-14px;letter-spacing:1.5px;position:relative;padding:0 6px 8px;
+ text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px -2px #fff,2px -2px #fff,-2px 2px #fff,0 5px 0 var(--l)}
+.word.s2{font-size:38px}.word.s3{font-size:32px}
+.info{padding:0 12px 12px;font-size:16px;line-height:1.6;text-align:center}
+.info:empty{display:none}
+.info .why{font-family:Rubik;font-weight:700;font-size:18px;color:var(--d);background:var(--l);padding:6px 8px;margin-bottom:6px}
+.info .exc{display:inline-block;font-family:Rubik;font-weight:900;font-size:14px;color:#fff;background:var(--ink);padding:1px 8px 3px;margin-bottom:6px}
+.info .say b{color:var(--d)}
+.info .mt{font-size:14px;color:#555;margin-top:4px;border-top:2px solid var(--l);padding-top:4px}
+
+.ask{text-align:center;font-family:Rubik;font-weight:900;font-size:22px;margin:18px 0 10px;color:var(--pd)}
+.opts{display:flex;gap:14px;margin-top:20px}
+.opts .btn{flex:1;padding:12px 6px 10px}
+.opts .gb{font-family:Rubik;font-weight:900;font-size:34px;line-height:1.1;color:#fff;letter-spacing:4px}
+.opts .gb small{display:block;letter-spacing:0;font-family:'Varela Round';font-weight:400;font-size:15px;margin-top:2px}
+.opts .gm{background:var(--m)}.opts .gf{background:var(--f)}
+.opts.ph{flex-direction:column;gap:12px}
+.opts .pb{font-family:Rubik;font-weight:900;font-size:24px;padding:12px}
+.opts .btn.right{outline:5px solid #2BB673;outline-offset:3px}
+.opts .btn.wrong{opacity:.45}
+.opts.done .btn{pointer-events:none}
+.fb{display:none;text-align:center;margin-top:16px}
+.fb.on{display:block;animation:in .3s ease}
+.fb .msg{font-family:Rubik;font-weight:900;font-size:24px;margin-bottom:4px}
+.fb .msg.good{color:#1F9D5C}.fb .msg.bad{color:var(--fd)}
+.fb .again{font-size:14px;color:#666;margin-bottom:12px}
+.fb .btn{margin-top:10px}
+
+/* סיום */
+.end{text-align:center;padding-top:36px}
+.end h2{font-family:Rubik;font-weight:900;font-size:30px;margin:0 0 14px;color:var(--pd)}
+.score{display:inline-block;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px 26px;margin-bottom:16px}
+.score b{display:block;font-family:Rubik;font-weight:900;font-size:58px;line-height:1;color:var(--p)}
+.score span{font-size:17px}
+.end p{font-size:18px;margin:6px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
+.chips span{font-family:Rubik;font-weight:700;font-size:18px;padding:3px 10px 5px;border:2px solid var(--ink);color:#fff}
+.chips .m{background:var(--m)}.chips .f{background:var(--f)}
+.end .btn{margin-bottom:14px}
+
+/* כללים */
+.rules h2{font-family:Rubik;font-weight:900;font-size:26px;text-align:center;margin:30px 0 14px;color:var(--pd)}
+.box{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);margin-bottom:18px}
+.box h3{margin:0;background:var(--p);color:#fff;font-family:Rubik;font-weight:900;font-size:19px;padding:6px 12px 8px}
+.box ol{margin:10px 0 6px;padding:0 34px 0 12px;font-size:17px;line-height:1.75}
+.box .tp{margin:6px 12px 12px;background:var(--pl);padding:6px 10px;font-size:15px;line-height:1.6}
+.xr{padding:8px 12px;border-top:2px solid var(--pl);font-size:16px;line-height:1.6}
+.xr b{display:block;font-family:Rubik;font-weight:700;font-size:15px}
+.xr.m b{color:var(--md)}.xr.f b{color:var(--fd)}
+.xr small{color:#777;font-size:13px}
+/* רווח קטן בין אותיות כדי שהשורוק לא יידבק לאות שלפניו */
+.hb,.t,.fam,.tag,.pb,.msg,.chips span,.end h2,.rules h2,.box h3,.ask,.sub,.btn.pr,.exc{letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="app">
+<span class="bsd">בס״ד</span>
+
+<section class="scr on" id="menu">
+ <img class="logo" src="img/logo.webp" alt="הוּא אוֹ הִיא?">
+ <div class="sub">מִשְׂחַק תִּרְגּוּל: זָכָר אוֹ נְקֵבָה</div>
+ <button class="btn lvl" data-l="1"><span class="no">א</span><span><div class="t">יָחִיד</div><div class="d">הוּא אוֹ הִיא?</div><div class="best" id="b1"></div></span></button>
+ <button class="btn lvl" data-l="2"><span class="no">ב</span><span><div class="t">רַבִּים</div><div class="d">הֵם אוֹ הֵן?</div><div class="best" id="b2"></div></span></button>
+ <button class="btn lvl" data-l="3"><span class="no">ג</span><span><div class="t">עִם תֹּאַר</div><div class="d">מָה נָכוֹן לוֹמַר?</div><div class="best" id="b3"></div></span></button>
+ <div class="row">
+  <button class="btn" id="toRules">הַכְּלָלִים</button>
+  <button class="btn snd" id="snd"></button>
+ </div>
+</section>
+
+<section class="scr" id="play">
+ <div class="bar">
+  <button class="x" id="quit" aria-label="יְצִיאָה">×</button>
+  <div class="prog" id="prog"></div>
+  <div class="cnt" id="cnt"></div>
+ </div>
+ <div class="card" id="card">
+  <div class="top"><div><div class="fam" id="fam"></div><div class="fr" id="fr"></div></div><span class="tag" id="tag"></span></div>
+  <div class="pic"><img id="pic" alt=""></div>
+  <div class="word" id="word"></div>
+  <div class="info" id="info"></div>
+ </div>
+ <div class="ask" id="ask"></div>
+ <div class="opts" id="opts"></div>
+ <div class="fb" id="fb"><div class="msg" id="msg"></div><div class="again" id="again"></div><button class="btn pr" id="next"></button></div>
+</section>
+
+<section class="scr end" id="end">
+ <h2>סִיַּמְתְּ סִבּוּב!</h2>
+ <div class="score"><b id="sc"></b><span>מִתּוֹךְ 12, בַּפַּעַם הָרִאשׁוֹנָה</span></div>
+ <p id="endMsg"></p>
+ <div id="missWrap"><div class="hb" style="margin-bottom:8px">מִלִּים לַחֲזָרָה:</div><div class="chips" id="chips"></div></div>
+ <button class="btn pr" id="again2">עוֹד סִבּוּב</button>
+ <button class="btn" id="home">לְכָל הַשְּׁלַבִּים</button>
+</section>
+
+<section class="scr rules" id="rules">
+ <h2>הַכְּלָלִים</h2>
+ <div class="box"><h3>אֵיךְ יוֹדְעִים? זָכָר אוֹ נְקֵבָה</h3>
+  <ol><li>אָדָם: לְפִי מִי שֶׁהוּא.</li><li>בַּסּוֹף קָמָץ וְה (מִטָּה) אוֹ ת (דֶּלֶת) ← נְקֵבָה</li><li>בַּסּוֹף סֶגּוֹל וְה (שָׂדֶה) ← זָכָר</li><li>כָּל הַשְּׁאָר ← זָכָר</li></ol>
+  <div class="tp">תֹּאַר לִנְקֵבָה: מוֹסִיפִים ה<br>גָּדוֹל ← גְּדוֹלָה</div></div>
+ <div class="box"><h3>וּבְרַבִּים?</h3>
+  <ol><li>זָכָר בְּרַבִּים: ים (סְפָרִים)</li><li>נְקֵבָה בְּרַבִּים: וֹת (מַחְבָּרוֹת)</li><li>לֹא בְּטוּחָה? חוֹזְרִים לַיָּחִיד:<br>מַזְלְגוֹת ← מַזְלֵג ← זָכָר</li></ol>
+  <div class="tp">הַתֹּאַר תָּמִיד לְפִי הַכְּלָל: זָכָר ים, נְקֵבָה וֹת<br>נֵרוֹת דּוֹלְקִים · מִלִּים יָפוֹת</div></div>
+ <div class="box"><h3>יוֹצְאִים מִן הַכְּלָל: יָחִיד</h3><div class="xr f"><b>בְּלִי ה וּבְלִי ת בַּסּוֹף</b><span>יָד · רֶגֶל · עַיִן · אֹזֶן · בֶּרֶךְ · כָּתֵף · אֶצְבַּע · שֵׁן · בֶּטֶן · לָשׁוֹן · צִפֹּרֶן · זְרוֹעַ · עִיר · אֶרֶץ · יְרוּשָׁלַיִם · מִצְרַיִם · אֶבֶן · כּוֹס · דֶּרֶךְ · נַעַל · צִפּוֹר · אֵשׁ · כָּנָף · כִּכָּר · בְּאֵר · נֶפֶשׁ · פַּעַם · כַּף</span></div><div class="xr m"><b>זָכָר עִם ה אוֹ ת בַּסּוֹף</b><span>לַיְלָה · בַּיִת · זַיִת · תּוּת</span></div></div>
+ <div class="box"><h3>יוֹצְאִים מִן הַכְּלָל: רַבִּים</h3><div class="xr m"><b>זָכָר, וּבְרַבִּים: וֹת</b><span>חַלּוֹנוֹת <small>(חַלּוֹן)</small> · כִּסְאוֹת <small>(כִּסֵּא)</small> · אֲרוֹנוֹת <small>(אָרוֹן)</small> · וִילוֹנוֹת <small>(וִילוֹן)</small> · שֻׁלְחָנוֹת <small>(שֻׁלְחָן)</small> · לוּחוֹת <small>(לוּחַ)</small> · עֶפְרוֹנוֹת <small>(עִפָּרוֹן)</small> · קִירוֹת <small>(קִיר)</small> · נֵרוֹת <small>(נֵר)</small> · מַזְלְגוֹת <small>(מַזְלֵג)</small> · עוֹפוֹת <small>(עוֹף)</small> · פֵּרוֹת <small>(פְּרִי)</small> · שׁוֹפָרוֹת <small>(שׁוֹפָר)</small> · אוֹרוֹת <small>(אוֹר)</small> · גּוֹרָלוֹת <small>(גּוֹרָל)</small> · שָׁבוּעוֹת <small>(שָׁבוּעַ)</small> · נְהָרוֹת <small>(נָהָר)</small> · יְעָרוֹת <small>(יַעַר)</small> · שָׂדוֹת <small>(שָׂדֶה)</small> · מַעְיָנוֹת <small>(מַעְיָן)</small> · מְקוֹמוֹת <small>(מָקוֹם)</small> · רְחוֹבוֹת <small>(רְחוֹב)</small> · גַּגּוֹת <small>(גַּג)</small> · בּוֹרוֹת <small>(בּוֹר)</small> · שֵׁמוֹת <small>(שֵׁם)</small> · קוֹלוֹת <small>(קוֹל)</small> · חֲלוֹמוֹת <small>(חֲלוֹם)</small> · רַעְיוֹנוֹת <small>(רַעְיוֹן)</small> · לֵילוֹת <small>(לַיְלָה)</small> · לְבָבוֹת <small>(לֵב)</small> · אָבוֹת <small>(אָב)</small> · מַפְתְּחוֹת <small>(מַפְתֵּחַ)</small> · דּוֹרוֹת <small>(דּוֹר)</small> · אוֹצָרוֹת <small>(אוֹצָר)</small> · כּוֹחוֹת <small>(כֹּחַ)</small> · זִכְרוֹנוֹת <small>(זִכָּרוֹן)</small></span></div><div class="xr f"><b>נְקֵבָה, וּבְרַבִּים: ים</b><span>מִלִּים <small>(מִלָּה)</small> · שָׁנִים <small>(שָׁנָה)</small> · נָשִׁים <small>(אִשָּׁה)</small> · בֵּיצִים <small>(בֵּיצָה)</small> · עָרִים <small>(עִיר)</small> · אֲבָנִים <small>(אֶבֶן)</small> · דְּרָכִים <small>(דֶּרֶךְ)</small> · פְּעָמִים <small>(פַּעַם)</small> · חִטִּים <small>(חִטָּה)</small> · שְׂעוֹרִים <small>(שְׂעוֹרָה)</small> · תְּאֵנִים <small>(תְּאֵנָה)</small> · שִׁבֳּלִים <small>(שִׁבֹּלֶת)</small> · צִפֳּרִים <small>(צִפּוֹר)</small> · יוֹנִים <small>(יוֹנָה)</small> · שׁוֹשַׁנִּים <small>(שׁוֹשַׁנָּה)</small> · לְבֵנִים <small>(לְבֵנָה)</small></span></div><div class="xr f"><b>נְקֵבָה, וּבְרַבִּים: יִם</b><span>יָדַיִם <small>(יָד)</small> · רַגְלַיִם <small>(רֶגֶל)</small> · עֵינַיִם <small>(עַיִן)</small> · אָזְנַיִם <small>(אֹזֶן)</small> · שִׁנַּיִם <small>(שֵׁן)</small> · נַעֲלַיִם <small>(נַעַל)</small> · בִּרְכַּיִם <small>(בֶּרֶךְ)</small> · כְּנָפַיִם <small>(כָּנָף)</small></span></div><div class="xr m"><b>זָכָר, וּבְרַבִּים: יִם</b><span>מִשְׁקָפַיִם · מִכְנָסַיִם · מִסְפָּרַיִם · גַּרְבַּיִם <small>(גֶּרֶב)</small></span></div><div class="xr m"><b>אֵין לָהֶן יָחִיד, זָכָר</b><span>מַיִם · שָׁמַיִם · חַיִּים · רַחֲמִים</span></div></div>
+ <button class="btn pr" id="back">חֲזָרָה</button>
+</section>
+</div>
+
+<script>
+const D = {"A": [{"w": "מִטָּה", "s": "", "g": "f", "ph": "מִטָּה נוֹחָה", "alt": "מִטָּה נוֹחַ", "img": "img/a01_1.webp", "fam": "בַּחֶדֶר", "rule": "קָמָץ וְה בַּסּוֹף", "why": "בַּסּוֹף קָמָץ וְה ← נְקֵבָה", "exc": false, "mates": ["מִטָּה", "מְנוֹרָה", "שְׂמִיכָה", "מַרְאָה"]}, {"w": "מְנוֹרָה", "s": "", "g": "f", "ph": "מְנוֹרָה דּוֹלֶקֶת", "alt": "מְנוֹרָה דּוֹלֵק", "img": "img/a01_2.webp", "fam": "בַּחֶדֶר", "rule": "קָמָץ וְה בַּסּוֹף", "why": "בַּסּוֹף קָמָץ וְה ← נְקֵבָה", "exc": false, "mates": ["מִטָּה", "מְנוֹרָה", "שְׂמִיכָה", "מַרְאָה"]}, {"w": "שְׂמִיכָה", "s": "", "g": "f", "ph": "שְׂמִיכָה חַמָּה", "alt": "שְׂמִיכָה חַם", "img": "img/a01_3.webp", "fam": "בַּחֶדֶר", "rule": "קָמָץ וְה בַּסּוֹף", "why": "בַּסּוֹף קָמָץ וְה ← נְקֵבָה", "exc": false, "mates": ["מִטָּה", "מְנוֹרָה", "שְׂמִיכָה", "מַרְאָה"]}, {"w": "מַרְאָה", "s": "", "g": "f", "ph": "מַרְאָה עֲגֻלָּה", "alt": "מַרְאָה עָגֹל", "img": "img/a01_4.webp", "fam": "בַּחֶדֶר", "rule": "קָמָץ וְה בַּסּוֹף", "why": "בַּסּוֹף קָמָץ וְה ← נְקֵבָה", "exc": false, "mates": ["מִטָּה", "מְנוֹרָה", "שְׂמִיכָה", "מַרְאָה"]}, {"w": "מְכוֹנִית", "s": "", "g": "f", "ph": "מְכוֹנִית אֲדֻמָּה", "alt": "מְכוֹנִית אָדֹם", "img": "img/a02_1.webp", "fam": "בָּעִיר", "rule": "ת בַּסּוֹף", "why": "בַּסּוֹף ת ← נְקֵבָה", "exc": false, "mates": ["מְכוֹנִית", "רַכֶּבֶת", "חֲנוּת", "מִרְפֶּסֶת"]}, {"w": "רַכֶּבֶת", "s": "", "g": "f", "ph": "רַכֶּבֶת מְהִירָה", "alt": "רַכֶּבֶת מָהִיר", "img": "img/a02_2.webp", "fam": "בָּעִיר", "rule": "ת בַּסּוֹף", "why": "בַּסּוֹף ת ← נְקֵבָה", "exc": false, "mates": ["מְכוֹנִית", "רַכֶּבֶת", "חֲנוּת", "מִרְפֶּסֶת"]}, {"w": "חֲנוּת", "s": "", "g": "f", "ph": "חֲנוּת פְּתוּחָה", "alt": "חֲנוּת פָּתוּחַ", "img": "img/a02_3.webp", "fam": "בָּעִיר", "rule": "ת בַּסּוֹף", "why": "בַּסּוֹף ת ← נְקֵבָה", "exc": false, "mates": ["מְכוֹנִית", "רַכֶּבֶת", "חֲנוּת", "מִרְפֶּסֶת"]}, {"w": "מִרְפֶּסֶת", "s": "", "g": "f", "ph": "מִרְפֶּסֶת גְּדוֹלָה", "alt": "מִרְפֶּסֶת גָּדוֹל", "img": "img/a02_4.webp", "fam": "בָּעִיר", "rule": "ת בַּסּוֹף", "why": "בַּסּוֹף ת ← נְקֵבָה", "exc": false, "mates": ["מְכוֹנִית", "רַכֶּבֶת", "חֲנוּת", "מִרְפֶּסֶת"]}, {"w": "שָׂדֶה", "s": "", "g": "m", "ph": "שָׂדֶה יָרֹק", "alt": "שָׂדֶה יְרֻקָּה", "img": "img/a03_1.webp", "fam": "בַּשָּׂדֶה", "rule": "סֶגּוֹל וְה בַּסּוֹף", "why": "בַּסּוֹף סֶגּוֹל וְה ← זָכָר", "exc": false, "mates": ["שָׂדֶה", "שֶׂה", "מַחֲנֶה", "מַטֶּה"]}, {"w": "שֶׂה", "s": "", "g": "m", "ph": "שֶׂה לָבָן", "alt": "שֶׂה לְבָנָה", "img": "img/a03_2.webp", "fam": "בַּשָּׂדֶה", "rule": "סֶגּוֹל וְה בַּסּוֹף", "why": "בַּסּוֹף סֶגּוֹל וְה ← זָכָר", "exc": false, "mates": ["שָׂדֶה", "שֶׂה", "מַחֲנֶה", "מַטֶּה"]}, {"w": "מַחֲנֶה", "s": "", "g": "m", "ph": "מַחֲנֶה גָּדוֹל", "alt": "מַחֲנֶה גְּדוֹלָה", "img": "img/a03_3.webp", "fam": "בַּשָּׂדֶה", "rule": "סֶגּוֹל וְה בַּסּוֹף", "why": "בַּסּוֹף סֶגּוֹל וְה ← זָכָר", "exc": false, "mates": ["שָׂדֶה", "שֶׂה", "מַחֲנֶה", "מַטֶּה"]}, {"w": "מַטֶּה", "s": "", "g": "m", "ph": "מַטֶּה אָרֹךְ", "alt": "מַטֶּה אֲרֻכָּה", "img": "img/a03_4.webp", "fam": "בַּשָּׂדֶה", "rule": "סֶגּוֹל וְה בַּסּוֹף", "why": "בַּסּוֹף סֶגּוֹל וְה ← זָכָר", "exc": false, "mates": ["שָׂדֶה", "שֶׂה", "מַחֲנֶה", "מַטֶּה"]}, {"w": "סֵפֶר", "s": "", "g": "m", "ph": "סֵפֶר עָבֶה", "alt": "סֵפֶר עָבָה", "img": "img/a04_1.webp", "fam": "בַּתִּיק", "rule": "כָּל הַשְּׁאָר", "why": "בַּסּוֹף אֵין ה וְאֵין ת ← זָכָר", "exc": false, "mates": ["סֵפֶר", "עֵט", "סַרְגֵּל", "עִפָּרוֹן"]}, {"w": "עֵט", "s": "", "g": "m", "ph": "עֵט כָּחֹל", "alt": "עֵט כְּחֻלָּה", "img": "img/a04_2.webp", "fam": "בַּתִּיק", "rule": "כָּל הַשְּׁאָר", "why": "בַּסּוֹף אֵין ה וְאֵין ת ← זָכָר", "exc": false, "mates": ["סֵפֶר", "עֵט", "סַרְגֵּל", "עִפָּרוֹן"]}, {"w": "סַרְגֵּל", "s": "", "g": "m", "ph": "סַרְגֵּל אָרֹךְ", "alt": "סַרְגֵּל אֲרֻכָּה", "img": "img/a04_3.webp", "fam": "בַּתִּיק", "rule": "כָּל הַשְּׁאָר", "why": "בַּסּוֹף אֵין ה וְאֵין ת ← זָכָר", "exc": false, "mates": ["סֵפֶר", "עֵט", "סַרְגֵּל", "עִפָּרוֹן"]}, {"w": "עִפָּרוֹן", "s": "", "g": "m", "ph": "עִפָּרוֹן חַד", "alt": "עִפָּרוֹן חַדָּה", "img": "img/a04_4.webp", "fam": "בַּתִּיק", "rule": "כָּל הַשְּׁאָר", "why": "בַּסּוֹף אֵין ה וְאֵין ת ← זָכָר", "exc": false, "mates": ["סֵפֶר", "עֵט", "סַרְגֵּל", "עִפָּרוֹן"]}, {"w": "אִמָּא", "s": "", "g": "f", "ph": "אִמָּא טוֹבָה", "alt": "אִמָּא טוֹב", "img": "img/a05_1.webp", "fam": "בַּמִּשְׁפָּחָה", "rule": "לְפִי מִי שֶׁהוּא", "why": "אָדָם: לְפִי מִי שֶׁהוּא", "exc": false, "mates": ["אִמָּא", "סָבְתָא", "אַבָּא", "סַבָּא"]}, {"w": "סָבְתָא", "s": "", "g": "f", "ph": "סָבְתָא חֲכָמָה", "alt": "סָבְתָא חָכָם", "img": "img/a05_2.webp", "fam": "בַּמִּשְׁפָּחָה", "rule": "לְפִי מִי שֶׁהוּא", "why": "אָדָם: לְפִי מִי שֶׁהוּא", "exc": false, "mates": ["אִמָּא", "סָבְתָא", "אַבָּא", "סַבָּא"]}, {"w": "אַבָּא", "s": "", "g": "m", "ph": "אַבָּא שָׂמֵחַ", "alt": "אַבָּא שְׂמֵחָה", "img": "img/a05_3.webp", "fam": "בַּמִּשְׁפָּחָה", "rule": "לְפִי מִי שֶׁהוּא", "why": "אָדָם: לְפִי מִי שֶׁהוּא", "exc": false, "mates": ["אִמָּא", "סָבְתָא", "אַבָּא", "סַבָּא"]}, {"w": "סַבָּא", "s": "", "g": "m", "ph": "סַבָּא חָכָם", "alt": "סַבָּא חֲכָמָה", "img": "img/a05_4.webp", "fam": "בַּמִּשְׁפָּחָה", "rule": "לְפִי מִי שֶׁהוּא", "why": "אָדָם: לְפִי מִי שֶׁהוּא", "exc": false, "mates": ["אִמָּא", "סָבְתָא", "אַבָּא", "סַבָּא"]}, {"w": "יָד", "s": "", "g": "f", "ph": "יָד קְטַנָּה", "alt": "יָד קָטָן", "img": "img/a06_1.webp", "fam": "בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["יָד", "רֶגֶל", "עַיִן", "אֹזֶן"]}, {"w": "רֶגֶל", "s": "", "g": "f", "ph": "רֶגֶל אֲרֻכָּה", "alt": "רֶגֶל אָרֹךְ", "img": "img/a06_2.webp", "fam": "בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["יָד", "רֶגֶל", "עַיִן", "אֹזֶן"]}, {"w": "עַיִן", "s": "", "g": "f", "ph": "עַיִן יְרֻקָּה", "alt": "עַיִן יָרֹק", "img": "img/a06_3.webp", "fam": "בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["יָד", "רֶגֶל", "עַיִן", "אֹזֶן"]}, {"w": "אֹזֶן", "s": "", "g": "f", "ph": "אֹזֶן גְּדוֹלָה", "alt": "אֹזֶן גָּדוֹל", "img": "img/a06_4.webp", "fam": "בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["יָד", "רֶגֶל", "עַיִן", "אֹזֶן"]}, {"w": "בֶּרֶךְ", "s": "", "g": "f", "ph": "בֶּרֶךְ כּוֹאֶבֶת", "alt": "בֶּרֶךְ כּוֹאֵב", "img": "img/a07_1.webp", "fam": "גַּם בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בֶּרֶךְ", "כָּתֵף", "אֶצְבַּע", "שֵׁן"]}, {"w": "כָּתֵף", "s": "", "g": "f", "ph": "כָּתֵף רְחָבָה", "alt": "כָּתֵף רָחָב", "img": "img/a07_2.webp", "fam": "גַּם בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בֶּרֶךְ", "כָּתֵף", "אֶצְבַּע", "שֵׁן"]}, {"w": "אֶצְבַּע", "s": "", "g": "f", "ph": "אֶצְבַּע קְטַנָּה", "alt": "אֶצְבַּע קָטָן", "img": "img/a07_3.webp", "fam": "גַּם בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בֶּרֶךְ", "כָּתֵף", "אֶצְבַּע", "שֵׁן"]}, {"w": "שֵׁן", "s": "", "g": "f", "ph": "שֵׁן לְבָנָה", "alt": "שֵׁן לָבָן", "img": "img/a07_4.webp", "fam": "גַּם בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בֶּרֶךְ", "כָּתֵף", "אֶצְבַּע", "שֵׁן"]}, {"w": "בֶּטֶן", "s": "", "g": "f", "ph": "בֶּטֶן מְלֵאָה", "alt": "בֶּטֶן מָלֵא", "img": "img/a08_1.webp", "fam": "עוֹד בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בֶּטֶן", "לָשׁוֹן", "צִפֹּרֶן", "זְרוֹעַ"]}, {"w": "לָשׁוֹן", "s": "", "g": "f", "ph": "לָשׁוֹן אֲדֻמָּה", "alt": "לָשׁוֹן אָדֹם", "img": "img/a08_2.webp", "fam": "עוֹד בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בֶּטֶן", "לָשׁוֹן", "צִפֹּרֶן", "זְרוֹעַ"]}, {"w": "צִפֹּרֶן", "s": "", "g": "f", "ph": "צִפֹּרֶן קְצָרָה", "alt": "צִפֹּרֶן קָצָר", "img": "img/a08_3.webp", "fam": "עוֹד בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בֶּטֶן", "לָשׁוֹן", "צִפֹּרֶן", "זְרוֹעַ"]}, {"w": "זְרוֹעַ", "s": "", "g": "f", "ph": "זְרוֹעַ חֲזָקָה", "alt": "זְרוֹעַ חָזָק", "img": "img/a08_4.webp", "fam": "עוֹד בַּגּוּף", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בֶּטֶן", "לָשׁוֹן", "צִפֹּרֶן", "זְרוֹעַ"]}, {"w": "עִיר", "s": "", "g": "f", "ph": "עִיר גְּדוֹלָה", "alt": "עִיר גָּדוֹל", "img": "img/a09_1.webp", "fam": "מְקוֹמוֹת", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["עִיר", "אֶרֶץ", "יְרוּשָׁלַיִם", "מִצְרַיִם"]}, {"w": "אֶרֶץ", "s": "", "g": "f", "ph": "אֶרֶץ טוֹבָה", "alt": "אֶרֶץ טוֹב", "img": "img/a09_2.webp", "fam": "מְקוֹמוֹת", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["עִיר", "אֶרֶץ", "יְרוּשָׁלַיִם", "מִצְרַיִם"]}, {"w": "יְרוּשָׁלַיִם", "s": "", "g": "f", "ph": "יְרוּשָׁלַיִם הַבְּנוּיָה", "alt": "יְרוּשָׁלַיִם הַבָּנוּי", "img": "img/a09_3.webp", "fam": "מְקוֹמוֹת", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["עִיר", "אֶרֶץ", "יְרוּשָׁלַיִם", "מִצְרַיִם"]}, {"w": "מִצְרַיִם", "s": "", "g": "f", "ph": "מִצְרַיִם חַמָּה", "alt": "מִצְרַיִם חַם", "img": "img/a09_4.webp", "fam": "מְקוֹמוֹת", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["עִיר", "אֶרֶץ", "יְרוּשָׁלַיִם", "מִצְרַיִם"]}, {"w": "אֶבֶן", "s": "", "g": "f", "ph": "אֶבֶן כְּבֵדָה", "alt": "אֶבֶן כָּבֵד", "img": "img/stone.webp", "fam": "בַּטִּיּוּל", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["אֶבֶן", "כּוֹס", "דֶּרֶךְ", "נַעַל"]}, {"w": "כּוֹס", "s": "", "g": "f", "ph": "כּוֹס מְלֵאָה", "alt": "כּוֹס מָלֵא", "img": "img/glass.webp", "fam": "בַּטִּיּוּל", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["אֶבֶן", "כּוֹס", "דֶּרֶךְ", "נַעַל"]}, {"w": "דֶּרֶךְ", "s": "", "g": "f", "ph": "דֶּרֶךְ אֲרֻכָּה", "alt": "דֶּרֶךְ אָרֹךְ", "img": "img/path.webp", "fam": "בַּטִּיּוּל", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["אֶבֶן", "כּוֹס", "דֶּרֶךְ", "נַעַל"]}, {"w": "נַעַל", "s": "", "g": "f", "ph": "נַעַל חֲדָשָׁה", "alt": "נַעַל חָדָשׁ", "img": "img/shoe.webp", "fam": "בַּטִּיּוּל", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["אֶבֶן", "כּוֹס", "דֶּרֶךְ", "נַעַל"]}, {"w": "צִפּוֹר", "s": "", "g": "f", "ph": "צִפּוֹר קְטַנָּה", "alt": "צִפּוֹר קָטָן", "img": "img/a11_1.webp", "fam": "בַּגִּנָּה", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["צִפּוֹר", "אֵשׁ", "כָּנָף", "כִּכָּר"]}, {"w": "אֵשׁ", "s": "", "g": "f", "ph": "אֵשׁ חַמָּה", "alt": "אֵשׁ חַם", "img": "img/a11_2.webp", "fam": "בַּגִּנָּה", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["צִפּוֹר", "אֵשׁ", "כָּנָף", "כִּכָּר"]}, {"w": "כָּנָף", "s": "", "g": "f", "ph": "כָּנָף לְבָנָה", "alt": "כָּנָף לָבָן", "img": "img/a11_3.webp", "fam": "בַּגִּנָּה", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["צִפּוֹר", "אֵשׁ", "כָּנָף", "כִּכָּר"]}, {"w": "כִּכָּר", "s": "", "g": "f", "ph": "כִּכָּר עֲגֻלָּה", "alt": "כִּכָּר עָגֹל", "img": "img/a11_4.webp", "fam": "בַּגִּנָּה", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["צִפּוֹר", "אֵשׁ", "כָּנָף", "כִּכָּר"]}, {"w": "בְּאֵר", "s": "", "g": "f", "ph": "בְּאֵר עֲמֻקָּה", "alt": "בְּאֵר עָמֹק", "img": "img/a12_1.webp", "fam": "עוֹד נְקֵבוֹת", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בְּאֵר", "נֶפֶשׁ", "פַּעַם", "כַּף"]}, {"w": "נֶפֶשׁ", "s": "", "g": "f", "ph": "נֶפֶשׁ טְהוֹרָה", "alt": "נֶפֶשׁ טָהוֹר", "img": "img/a12_2.webp", "fam": "עוֹד נְקֵבוֹת", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בְּאֵר", "נֶפֶשׁ", "פַּעַם", "כַּף"]}, {"w": "פַּעַם", "s": "", "g": "f", "ph": "פַּעַם אַחַת", "alt": "פַּעַם אֶחָד", "img": "img/a12_3.webp", "fam": "עוֹד נְקֵבוֹת", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בְּאֵר", "נֶפֶשׁ", "פַּעַם", "כַּף"]}, {"w": "כַּף", "s": "", "g": "f", "ph": "כַּף גְּדוֹלָה", "alt": "כַּף גָּדוֹל", "img": "img/a12_4.webp", "fam": "עוֹד נְקֵבוֹת", "rule": "בְּלִי ה וּבְלִי ת בַּסּוֹף", "why": "בַּסּוֹף אֵין ה וְאֵין ת, אֲבָל נְקֵבָה", "exc": true, "mates": ["בְּאֵר", "נֶפֶשׁ", "פַּעַם", "כַּף"]}, {"w": "לַיְלָה", "s": "", "g": "m", "ph": "לַיְלָה שָׁקֵט", "alt": "לַיְלָה שְׁקֵטָה", "img": "img/a13_1.webp", "fam": "בְּתַחְפֹּשֶׂת", "rule": "זָכָר עִם ה אוֹ ת בַּסּוֹף", "why": "בַּסּוֹף ה אוֹ ת, אֲבָל זָכָר", "exc": true, "mates": ["לַיְלָה", "בַּיִת", "זַיִת", "תּוּת"]}, {"w": "בַּיִת", "s": "", "g": "m", "ph": "בַּיִת גָּדוֹל", "alt": "בַּיִת גְּדוֹלָה", "img": "img/a13_2.webp", "fam": "בְּתַחְפֹּשֶׂת", "rule": "זָכָר עִם ה אוֹ ת בַּסּוֹף", "why": "בַּסּוֹף ה אוֹ ת, אֲבָל זָכָר", "exc": true, "mates": ["לַיְלָה", "בַּיִת", "זַיִת", "תּוּת"]}, {"w": "זַיִת", "s": "", "g": "m", "ph": "זַיִת יָרֹק", "alt": "זַיִת יְרֻקָּה", "img": "img/a13_3.webp", "fam": "בְּתַחְפֹּשֶׂת", "rule": "זָכָר עִם ה אוֹ ת בַּסּוֹף", "why": "בַּסּוֹף ה אוֹ ת, אֲבָל זָכָר", "exc": true, "mates": ["לַיְלָה", "בַּיִת", "זַיִת", "תּוּת"]}, {"w": "תּוּת", "s": "", "g": "m", "ph": "תּוּת אָדֹם", "alt": "תּוּת אֲדֻמָּה", "img": "img/a13_4.webp", "fam": "בְּתַחְפֹּשֶׂת", "rule": "זָכָר עִם ה אוֹ ת בַּסּוֹף", "why": "בַּסּוֹף ה אוֹ ת, אֲבָל זָכָר", "exc": true, "mates": ["לַיְלָה", "בַּיִת", "זַיִת", "תּוּת"]}], "B": [{"w": "סְפָרִים", "s": "סֵפֶר", "g": "m", "ph": "סְפָרִים חֲדָשִׁים", "alt": "סְפָרִים חֲדָשׁוֹת", "img": "img/b01_1.webp", "fam": "רָגִיל", "rule": "זָכָר ים · נְקֵבָה וֹת", "why": "בַּסּוֹף ים ← זָכָר", "exc": false, "mates": ["סְפָרִים", "יְלָדִים", "מַחְבָּרוֹת", "יְלָדוֹת"]}, {"w": "יְלָדִים", "s": "יֶלֶד", "g": "m", "ph": "יְלָדִים שְׂמֵחִים", "alt": "יְלָדִים שְׂמֵחוֹת", "img": "img/b01_2.webp", "fam": "רָגִיל", "rule": "זָכָר ים · נְקֵבָה וֹת", "why": "בַּסּוֹף ים ← זָכָר", "exc": false, "mates": ["סְפָרִים", "יְלָדִים", "מַחְבָּרוֹת", "יְלָדוֹת"]}, {"w": "מַחְבָּרוֹת", "s": "מַחְבֶּרֶת", "g": "f", "ph": "מַחְבָּרוֹת חֲדָשׁוֹת", "alt": "מַחְבָּרוֹת חֲדָשִׁים", "img": "img/b01_3.webp", "fam": "רָגִיל", "rule": "זָכָר ים · נְקֵבָה וֹת", "why": "בַּסּוֹף וֹת ← נְקֵבָה", "exc": false, "mates": ["סְפָרִים", "יְלָדִים", "מַחְבָּרוֹת", "יְלָדוֹת"]}, {"w": "יְלָדוֹת", "s": "יַלְדָּה", "g": "f", "ph": "יְלָדוֹת שְׂמֵחוֹת", "alt": "יְלָדוֹת שְׂמֵחִים", "img": "img/b01_4.webp", "fam": "רָגִיל", "rule": "זָכָר ים · נְקֵבָה וֹת", "why": "בַּסּוֹף וֹת ← נְקֵבָה", "exc": false, "mates": ["סְפָרִים", "יְלָדִים", "מַחְבָּרוֹת", "יְלָדוֹת"]}, {"w": "חַלּוֹנוֹת", "s": "חַלּוֹן", "g": "m", "ph": "חַלּוֹנוֹת פְּתוּחִים", "alt": "חַלּוֹנוֹת פְּתוּחוֹת", "img": "img/b02_1.webp", "fam": "בַּבַּיִת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["חַלּוֹנוֹת", "כִּסְאוֹת", "אֲרוֹנוֹת", "וִילוֹנוֹת"]}, {"w": "כִּסְאוֹת", "s": "כִּסֵּא", "g": "m", "ph": "כִּסְאוֹת נוֹחִים", "alt": "כִּסְאוֹת נוֹחוֹת", "img": "img/b02_2.webp", "fam": "בַּבַּיִת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["חַלּוֹנוֹת", "כִּסְאוֹת", "אֲרוֹנוֹת", "וִילוֹנוֹת"]}, {"w": "אֲרוֹנוֹת", "s": "אָרוֹן", "g": "m", "ph": "אֲרוֹנוֹת גְּדוֹלִים", "alt": "אֲרוֹנוֹת גְּדוֹלוֹת", "img": "img/b02_3.webp", "fam": "בַּבַּיִת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["חַלּוֹנוֹת", "כִּסְאוֹת", "אֲרוֹנוֹת", "וִילוֹנוֹת"]}, {"w": "וִילוֹנוֹת", "s": "וִילוֹן", "g": "m", "ph": "וִילוֹנוֹת יָפִים", "alt": "וִילוֹנוֹת יָפוֹת", "img": "img/b02_4.webp", "fam": "בַּבַּיִת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["חַלּוֹנוֹת", "כִּסְאוֹת", "אֲרוֹנוֹת", "וִילוֹנוֹת"]}, {"w": "שֻׁלְחָנוֹת", "s": "שֻׁלְחָן", "g": "m", "ph": "שֻׁלְחָנוֹת נְקִיִּים", "alt": "שֻׁלְחָנוֹת נְקִיּוֹת", "img": "img/b03_1.webp", "fam": "בַּכִּתָּה", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שֻׁלְחָנוֹת", "לוּחוֹת", "עֶפְרוֹנוֹת", "קִירוֹת"]}, {"w": "לוּחוֹת", "s": "לוּחַ", "g": "m", "ph": "לוּחוֹת יְרֻקִּים", "alt": "לוּחוֹת יְרֻקּוֹת", "img": "img/b03_2.webp", "fam": "בַּכִּתָּה", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שֻׁלְחָנוֹת", "לוּחוֹת", "עֶפְרוֹנוֹת", "קִירוֹת"]}, {"w": "עֶפְרוֹנוֹת", "s": "עִפָּרוֹן", "g": "m", "ph": "עֶפְרוֹנוֹת חַדִּים", "alt": "עֶפְרוֹנוֹת חַדּוֹת", "img": "img/b03_3.webp", "fam": "בַּכִּתָּה", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שֻׁלְחָנוֹת", "לוּחוֹת", "עֶפְרוֹנוֹת", "קִירוֹת"]}, {"w": "קִירוֹת", "s": "קִיר", "g": "m", "ph": "קִירוֹת לְבָנִים", "alt": "קִירוֹת לְבָנוֹת", "img": "img/b03_4.webp", "fam": "בַּכִּתָּה", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שֻׁלְחָנוֹת", "לוּחוֹת", "עֶפְרוֹנוֹת", "קִירוֹת"]}, {"w": "נֵרוֹת", "s": "נֵר", "g": "m", "ph": "נֵרוֹת דּוֹלְקִים", "alt": "נֵרוֹת דּוֹלְקוֹת", "img": "img/b04_1.webp", "fam": "בְּשַׁבָּת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["נֵרוֹת", "מַזְלְגוֹת", "עוֹפוֹת", "פֵּרוֹת"]}, {"w": "מַזְלְגוֹת", "s": "מַזְלֵג", "g": "m", "ph": "מַזְלְגוֹת נְקִיִּים", "alt": "מַזְלְגוֹת נְקִיּוֹת", "img": "img/b04_2.webp", "fam": "בְּשַׁבָּת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["נֵרוֹת", "מַזְלְגוֹת", "עוֹפוֹת", "פֵּרוֹת"]}, {"w": "עוֹפוֹת", "s": "עוֹף", "g": "m", "ph": "עוֹפוֹת טְעִימִים", "alt": "עוֹפוֹת טְעִימוֹת", "img": "img/chicken.webp", "fam": "בְּשַׁבָּת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["נֵרוֹת", "מַזְלְגוֹת", "עוֹפוֹת", "פֵּרוֹת"]}, {"w": "פֵּרוֹת", "s": "פְּרִי", "g": "m", "ph": "פֵּרוֹת מְתוּקִים", "alt": "פֵּרוֹת מְתוּקוֹת", "img": "img/fruit.webp", "fam": "בְּשַׁבָּת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["נֵרוֹת", "מַזְלְגוֹת", "עוֹפוֹת", "פֵּרוֹת"]}, {"w": "שׁוֹפָרוֹת", "s": "שׁוֹפָר", "g": "m", "ph": "שׁוֹפָרוֹת אֲרֻכִּים", "alt": "שׁוֹפָרוֹת אֲרֻכּוֹת", "img": "img/b05_1.webp", "fam": "בַּחַגִּים", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שׁוֹפָרוֹת", "אוֹרוֹת", "גּוֹרָלוֹת", "שָׁבוּעוֹת"]}, {"w": "אוֹרוֹת", "s": "אוֹר", "g": "m", "ph": "אוֹרוֹת זוֹהֲרִים", "alt": "אוֹרוֹת זוֹהֲרוֹת", "img": "img/b05_2.webp", "fam": "בַּחַגִּים", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שׁוֹפָרוֹת", "אוֹרוֹת", "גּוֹרָלוֹת", "שָׁבוּעוֹת"]}, {"w": "גּוֹרָלוֹת", "s": "גּוֹרָל", "g": "m", "ph": "גּוֹרָלוֹת מְקֻפָּלִים", "alt": "גּוֹרָלוֹת מְקֻפָּלוֹת", "img": "img/b05_3.webp", "fam": "בַּחַגִּים", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שׁוֹפָרוֹת", "אוֹרוֹת", "גּוֹרָלוֹת", "שָׁבוּעוֹת"]}, {"w": "שָׁבוּעוֹת", "s": "שָׁבוּעַ", "g": "m", "ph": "שָׁבוּעוֹת רַבִּים", "alt": "שָׁבוּעוֹת רַבּוֹת", "img": "img/b05_4.webp", "fam": "בַּחַגִּים", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שׁוֹפָרוֹת", "אוֹרוֹת", "גּוֹרָלוֹת", "שָׁבוּעוֹת"]}, {"w": "נְהָרוֹת", "s": "נָהָר", "g": "m", "ph": "נְהָרוֹת זוֹרְמִים", "alt": "נְהָרוֹת זוֹרְמוֹת", "img": "img/b06_1.webp", "fam": "בַּטֶּבַע", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["נְהָרוֹת", "יְעָרוֹת", "שָׂדוֹת", "מַעְיָנוֹת"]}, {"w": "יְעָרוֹת", "s": "יַעַר", "g": "m", "ph": "יְעָרוֹת יְרֻקִּים", "alt": "יְעָרוֹת יְרֻקּוֹת", "img": "img/b06_2.webp", "fam": "בַּטֶּבַע", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["נְהָרוֹת", "יְעָרוֹת", "שָׂדוֹת", "מַעְיָנוֹת"]}, {"w": "שָׂדוֹת", "s": "שָׂדֶה", "g": "m", "ph": "שָׂדוֹת רְחָבִים", "alt": "שָׂדוֹת רְחָבוֹת", "img": "img/b06_3.webp", "fam": "בַּטֶּבַע", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["נְהָרוֹת", "יְעָרוֹת", "שָׂדוֹת", "מַעְיָנוֹת"]}, {"w": "מַעְיָנוֹת", "s": "מַעְיָן", "g": "m", "ph": "מַעְיָנוֹת קָרִים", "alt": "מַעְיָנוֹת קָרוֹת", "img": "img/b06_4.webp", "fam": "בַּטֶּבַע", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["נְהָרוֹת", "יְעָרוֹת", "שָׂדוֹת", "מַעְיָנוֹת"]}, {"w": "מְקוֹמוֹת", "s": "מָקוֹם", "g": "m", "ph": "מְקוֹמוֹת יָפִים", "alt": "מְקוֹמוֹת יָפוֹת", "img": "img/b07_1.webp", "fam": "בַּחוּץ", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["מְקוֹמוֹת", "רְחוֹבוֹת", "גַּגּוֹת", "בּוֹרוֹת"]}, {"w": "רְחוֹבוֹת", "s": "רְחוֹב", "g": "m", "ph": "רְחוֹבוֹת שְׁקֵטִים", "alt": "רְחוֹבוֹת שְׁקֵטוֹת", "img": "img/b07_2.webp", "fam": "בַּחוּץ", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["מְקוֹמוֹת", "רְחוֹבוֹת", "גַּגּוֹת", "בּוֹרוֹת"]}, {"w": "גַּגּוֹת", "s": "גַּג", "g": "m", "ph": "גַּגּוֹת אֲדֻמִּים", "alt": "גַּגּוֹת אֲדֻמּוֹת", "img": "img/b07_3.webp", "fam": "בַּחוּץ", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["מְקוֹמוֹת", "רְחוֹבוֹת", "גַּגּוֹת", "בּוֹרוֹת"]}, {"w": "בּוֹרוֹת", "s": "בּוֹר", "g": "m", "ph": "בּוֹרוֹת עֲמֻקִּים", "alt": "בּוֹרוֹת עֲמֻקּוֹת", "img": "img/b07_4.webp", "fam": "בַּחוּץ", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["מְקוֹמוֹת", "רְחוֹבוֹת", "גַּגּוֹת", "בּוֹרוֹת"]}, {"w": "שֵׁמוֹת", "s": "שֵׁם", "g": "m", "ph": "שֵׁמוֹת יָפִים", "alt": "שֵׁמוֹת יָפוֹת", "img": "img/b08_1.webp", "fam": "אִי אֶפְשָׁר לָגַעַת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שֵׁמוֹת", "קוֹלוֹת", "חֲלוֹמוֹת", "רַעְיוֹנוֹת"]}, {"w": "קוֹלוֹת", "s": "קוֹל", "g": "m", "ph": "קוֹלוֹת חֲזָקִים", "alt": "קוֹלוֹת חֲזָקוֹת", "img": "img/b08_2.webp", "fam": "אִי אֶפְשָׁר לָגַעַת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שֵׁמוֹת", "קוֹלוֹת", "חֲלוֹמוֹת", "רַעְיוֹנוֹת"]}, {"w": "חֲלוֹמוֹת", "s": "חֲלוֹם", "g": "m", "ph": "חֲלוֹמוֹת מְתוּקִים", "alt": "חֲלוֹמוֹת מְתוּקוֹת", "img": "img/b08_3.webp", "fam": "אִי אֶפְשָׁר לָגַעַת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שֵׁמוֹת", "קוֹלוֹת", "חֲלוֹמוֹת", "רַעְיוֹנוֹת"]}, {"w": "רַעְיוֹנוֹת", "s": "רַעְיוֹן", "g": "m", "ph": "רַעְיוֹנוֹת טוֹבִים", "alt": "רַעְיוֹנוֹת טוֹבוֹת", "img": "img/b08_4.webp", "fam": "אִי אֶפְשָׁר לָגַעַת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["שֵׁמוֹת", "קוֹלוֹת", "חֲלוֹמוֹת", "רַעְיוֹנוֹת"]}, {"w": "לֵילוֹת", "s": "לַיְלָה", "g": "m", "ph": "לֵילוֹת אֲרֻכִּים", "alt": "לֵילוֹת אֲרֻכּוֹת", "img": "img/b09_1.webp", "fam": "עוֹד בְּתַחְפֹּשֶׂת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["לֵילוֹת", "לְבָבוֹת", "אָבוֹת", "מַפְתְּחוֹת"]}, {"w": "לְבָבוֹת", "s": "לֵב", "g": "m", "ph": "לְבָבוֹת טוֹבִים", "alt": "לְבָבוֹת טוֹבוֹת", "img": "img/b09_2.webp", "fam": "עוֹד בְּתַחְפֹּשֶׂת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["לֵילוֹת", "לְבָבוֹת", "אָבוֹת", "מַפְתְּחוֹת"]}, {"w": "אָבוֹת", "s": "אָב", "g": "m", "ph": "אָבוֹת קְדוֹשִׁים", "alt": "אָבוֹת קְדוֹשׁוֹת", "img": "img/b09_3.webp", "fam": "עוֹד בְּתַחְפֹּשֶׂת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["לֵילוֹת", "לְבָבוֹת", "אָבוֹת", "מַפְתְּחוֹת"]}, {"w": "מַפְתְּחוֹת", "s": "מַפְתֵּחַ", "g": "m", "ph": "מַפְתְּחוֹת קְטַנִּים", "alt": "מַפְתְּחוֹת קְטַנּוֹת", "img": "img/b09_4.webp", "fam": "עוֹד בְּתַחְפֹּשֶׂת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["לֵילוֹת", "לְבָבוֹת", "אָבוֹת", "מַפְתְּחוֹת"]}, {"w": "דּוֹרוֹת", "s": "דּוֹר", "g": "m", "ph": "דּוֹרוֹת רַבִּים", "alt": "דּוֹרוֹת רַבּוֹת", "img": "img/b10_1.webp", "fam": "אוֹצָרוֹת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["דּוֹרוֹת", "אוֹצָרוֹת", "כּוֹחוֹת", "זִכְרוֹנוֹת"]}, {"w": "אוֹצָרוֹת", "s": "אוֹצָר", "g": "m", "ph": "אוֹצָרוֹת יְקָרִים", "alt": "אוֹצָרוֹת יְקָרוֹת", "img": "img/b10_2.webp", "fam": "אוֹצָרוֹת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["דּוֹרוֹת", "אוֹצָרוֹת", "כּוֹחוֹת", "זִכְרוֹנוֹת"]}, {"w": "כּוֹחוֹת", "s": "כֹּחַ", "g": "m", "ph": "כּוֹחוֹת חֲזָקִים", "alt": "כּוֹחוֹת חֲזָקוֹת", "img": "img/b10_3.webp", "fam": "אוֹצָרוֹת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["דּוֹרוֹת", "אוֹצָרוֹת", "כּוֹחוֹת", "זִכְרוֹנוֹת"]}, {"w": "זִכְרוֹנוֹת", "s": "זִכָּרוֹן", "g": "m", "ph": "זִכְרוֹנוֹת טוֹבִים", "alt": "זִכְרוֹנוֹת טוֹבוֹת", "img": "img/b10_4.webp", "fam": "אוֹצָרוֹת", "rule": "זָכָר, וּבְרַבִּים: וֹת", "why": "בַּסּוֹף וֹת, אֲבָל זָכָר", "exc": true, "mates": ["דּוֹרוֹת", "אוֹצָרוֹת", "כּוֹחוֹת", "זִכְרוֹנוֹת"]}, {"w": "מִלִּים", "s": "מִלָּה", "g": "f", "ph": "מִלִּים יָפוֹת", "alt": "מִלִּים יָפִים", "img": "img/b11_1.webp", "fam": "מִלִּים וְשָׁנִים", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["מִלִּים", "שָׁנִים", "נָשִׁים", "בֵּיצִים"]}, {"w": "שָׁנִים", "s": "שָׁנָה", "g": "f", "ph": "שָׁנִים רַבּוֹת", "alt": "שָׁנִים רַבִּים", "img": "img/b11_2.webp", "fam": "מִלִּים וְשָׁנִים", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["מִלִּים", "שָׁנִים", "נָשִׁים", "בֵּיצִים"]}, {"w": "נָשִׁים", "s": "אִשָּׁה", "g": "f", "ph": "נָשִׁים טוֹבוֹת", "alt": "נָשִׁים טוֹבִים", "img": "img/b11_3.webp", "fam": "מִלִּים וְשָׁנִים", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["מִלִּים", "שָׁנִים", "נָשִׁים", "בֵּיצִים"]}, {"w": "בֵּיצִים", "s": "בֵּיצָה", "g": "f", "ph": "בֵּיצִים לְבָנוֹת", "alt": "בֵּיצִים לְבָנִים", "img": "img/b11_4.webp", "fam": "מִלִּים וְשָׁנִים", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["מִלִּים", "שָׁנִים", "נָשִׁים", "בֵּיצִים"]}, {"w": "עָרִים", "s": "עִיר", "g": "f", "ph": "עָרִים גְּדוֹלוֹת", "alt": "עָרִים גְּדוֹלִים", "img": "img/b12_1.webp", "fam": "עָרִים וַאֲבָנִים", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["עָרִים", "אֲבָנִים", "דְּרָכִים", "פְּעָמִים"]}, {"w": "אֲבָנִים", "s": "אֶבֶן", "g": "f", "ph": "אֲבָנִים כְּבֵדוֹת", "alt": "אֲבָנִים כְּבֵדִים", "img": "img/b12_2.webp", "fam": "עָרִים וַאֲבָנִים", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["עָרִים", "אֲבָנִים", "דְּרָכִים", "פְּעָמִים"]}, {"w": "דְּרָכִים", "s": "דֶּרֶךְ", "g": "f", "ph": "דְּרָכִים אֲרֻכּוֹת", "alt": "דְּרָכִים אֲרֻכִּים", "img": "img/b12_3.webp", "fam": "עָרִים וַאֲבָנִים", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["עָרִים", "אֲבָנִים", "דְּרָכִים", "פְּעָמִים"]}, {"w": "פְּעָמִים", "s": "פַּעַם", "g": "f", "ph": "פְּעָמִים רַבּוֹת", "alt": "פְּעָמִים רַבִּים", "img": "img/b12_4.webp", "fam": "עָרִים וַאֲבָנִים", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["עָרִים", "אֲבָנִים", "דְּרָכִים", "פְּעָמִים"]}, {"w": "חִטִּים", "s": "חִטָּה", "g": "f", "ph": "חִטִּים זְהֻבּוֹת", "alt": "חִטִּים זְהֻבִּים", "img": "img/b13_1.webp", "fam": "בַּקָּצִיר", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["חִטִּים", "שְׂעוֹרִים", "תְּאֵנִים", "שִׁבֳּלִים"]}, {"w": "שְׂעוֹרִים", "s": "שְׂעוֹרָה", "g": "f", "ph": "שְׂעוֹרִים בְּשֵׁלוֹת", "alt": "שְׂעוֹרִים בְּשֵׁלִים", "img": "img/b13_2.webp", "fam": "בַּקָּצִיר", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["חִטִּים", "שְׂעוֹרִים", "תְּאֵנִים", "שִׁבֳּלִים"]}, {"w": "תְּאֵנִים", "s": "תְּאֵנָה", "g": "f", "ph": "תְּאֵנִים מְתוּקוֹת", "alt": "תְּאֵנִים מְתוּקִים", "img": "img/b13_3.webp", "fam": "בַּקָּצִיר", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["חִטִּים", "שְׂעוֹרִים", "תְּאֵנִים", "שִׁבֳּלִים"]}, {"w": "שִׁבֳּלִים", "s": "שִׁבֹּלֶת", "g": "f", "ph": "שִׁבֳּלִים מְלֵאוֹת", "alt": "שִׁבֳּלִים מְלֵאִים", "img": "img/b13_4.webp", "fam": "בַּקָּצִיר", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["חִטִּים", "שְׂעוֹרִים", "תְּאֵנִים", "שִׁבֳּלִים"]}, {"w": "צִפֳּרִים", "s": "צִפּוֹר", "g": "f", "ph": "צִפֳּרִים קְטַנּוֹת", "alt": "צִפֳּרִים קְטַנִּים", "img": "img/b14_1.webp", "fam": "בֶּחָצֵר", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["צִפֳּרִים", "יוֹנִים", "שׁוֹשַׁנִּים", "לְבֵנִים"]}, {"w": "יוֹנִים", "s": "יוֹנָה", "g": "f", "ph": "יוֹנִים לְבָנוֹת", "alt": "יוֹנִים לְבָנִים", "img": "img/b14_2.webp", "fam": "בֶּחָצֵר", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["צִפֳּרִים", "יוֹנִים", "שׁוֹשַׁנִּים", "לְבֵנִים"]}, {"w": "שׁוֹשַׁנִּים", "s": "שׁוֹשַׁנָּה", "g": "f", "ph": "שׁוֹשַׁנִּים אֲדֻמּוֹת", "alt": "שׁוֹשַׁנִּים אֲדֻמִּים", "img": "img/b14_3.webp", "fam": "בֶּחָצֵר", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["צִפֳּרִים", "יוֹנִים", "שׁוֹשַׁנִּים", "לְבֵנִים"]}, {"w": "לְבֵנִים", "s": "לְבֵנָה", "g": "f", "ph": "לְבֵנִים כְּבֵדוֹת", "alt": "לְבֵנִים כְּבֵדִים", "img": "img/b14_4.webp", "fam": "בֶּחָצֵר", "rule": "נְקֵבָה, וּבְרַבִּים: ים", "why": "בַּסּוֹף ים, אֲבָל נְקֵבָה", "exc": true, "mates": ["צִפֳּרִים", "יוֹנִים", "שׁוֹשַׁנִּים", "לְבֵנִים"]}, {"w": "יָדַיִם", "s": "יָד", "g": "f", "ph": "יָדַיִם נְקִיּוֹת", "alt": "יָדַיִם נְקִיִּים", "img": "img/b15_1.webp", "fam": "זוּגוֹת בַּגּוּף", "rule": "נְקֵבָה, וּבְרַבִּים: יִם", "why": "זוּג, וּבַיָּחִיד נְקֵבָה", "exc": false, "mates": ["יָדַיִם", "רַגְלַיִם", "עֵינַיִם", "אָזְנַיִם"]}, {"w": "רַגְלַיִם", "s": "רֶגֶל", "g": "f", "ph": "רַגְלַיִם עֲיֵפוֹת", "alt": "רַגְלַיִם עֲיֵפִים", "img": "img/b15_2.webp", "fam": "זוּגוֹת בַּגּוּף", "rule": "נְקֵבָה, וּבְרַבִּים: יִם", "why": "זוּג, וּבַיָּחִיד נְקֵבָה", "exc": false, "mates": ["יָדַיִם", "רַגְלַיִם", "עֵינַיִם", "אָזְנַיִם"]}, {"w": "עֵינַיִם", "s": "עַיִן", "g": "f", "ph": "עֵינַיִם יָפוֹת", "alt": "עֵינַיִם יָפִים", "img": "img/b15_3.webp", "fam": "זוּגוֹת בַּגּוּף", "rule": "נְקֵבָה, וּבְרַבִּים: יִם", "why": "זוּג, וּבַיָּחִיד נְקֵבָה", "exc": false, "mates": ["יָדַיִם", "רַגְלַיִם", "עֵינַיִם", "אָזְנַיִם"]}, {"w": "אָזְנַיִם", "s": "אֹזֶן", "g": "f", "ph": "אָזְנַיִם קְטַנּוֹת", "alt": "אָזְנַיִם קְטַנִּים", "img": "img/b15_4.webp", "fam": "זוּגוֹת בַּגּוּף", "rule": "נְקֵבָה, וּבְרַבִּים: יִם", "why": "זוּג, וּבַיָּחִיד נְקֵבָה", "exc": false, "mates": ["יָדַיִם", "רַגְלַיִם", "עֵינַיִם", "אָזְנַיִם"]}, {"w": "שִׁנַּיִם", "s": "שֵׁן", "g": "f", "ph": "שִׁנַּיִם לְבָנוֹת", "alt": "שִׁנַּיִם לְבָנִים", "img": "img/b16_1.webp", "fam": "עוֹד זוּגוֹת שֶׁל נְקֵבָה", "rule": "נְקֵבָה, וּבְרַבִּים: יִם", "why": "זוּג, וּבַיָּחִיד נְקֵבָה", "exc": false, "mates": ["שִׁנַּיִם", "נַעֲלַיִם", "בִּרְכַּיִם", "כְּנָפַיִם"]}, {"w": "נַעֲלַיִם", "s": "נַעַל", "g": "f", "ph": "נַעֲלַיִם חֲדָשׁוֹת", "alt": "נַעֲלַיִם חֲדָשִׁים", "img": "img/b16_2.webp", "fam": "עוֹד זוּגוֹת שֶׁל נְקֵבָה", "rule": "נְקֵבָה, וּבְרַבִּים: יִם", "why": "זוּג, וּבַיָּחִיד נְקֵבָה", "exc": false, "mates": ["שִׁנַּיִם", "נַעֲלַיִם", "בִּרְכַּיִם", "כְּנָפַיִם"]}, {"w": "בִּרְכַּיִם", "s": "בֶּרֶךְ", "g": "f", "ph": "בִּרְכַּיִם חֲזָקוֹת", "alt": "בִּרְכַּיִם חֲזָקִים", "img": "img/b16_3.webp", "fam": "עוֹד זוּגוֹת שֶׁל נְקֵבָה", "rule": "נְקֵבָה, וּבְרַבִּים: יִם", "why": "זוּג, וּבַיָּחִיד נְקֵבָה", "exc": false, "mates": ["שִׁנַּיִם", "נַעֲלַיִם", "בִּרְכַּיִם", "כְּנָפַיִם"]}, {"w": "כְּנָפַיִם", "s": "כָּנָף", "g": "f", "ph": "כְּנָפַיִם גְּדוֹלוֹת", "alt": "כְּנָפַיִם גְּדוֹלִים", "img": "img/b16_4.webp", "fam": "עוֹד זוּגוֹת שֶׁל נְקֵבָה", "rule": "נְקֵבָה, וּבְרַבִּים: יִם", "why": "זוּג, וּבַיָּחִיד נְקֵבָה", "exc": false, "mates": ["שִׁנַּיִם", "נַעֲלַיִם", "בִּרְכַּיִם", "כְּנָפַיִם"]}, {"w": "מִשְׁקָפַיִם", "s": "", "g": "m", "ph": "מִשְׁקָפַיִם חֲדָשִׁים", "alt": "מִשְׁקָפַיִם חֲדָשׁוֹת", "img": "img/b17_1.webp", "fam": "זוּגוֹת שֶׁל זָכָר", "rule": "זָכָר, וּבְרַבִּים: יִם", "why": "זוּג, וְזֶה זָכָר", "exc": false, "mates": ["מִשְׁקָפַיִם", "מִכְנָסַיִם", "מִסְפָּרַיִם", "גַּרְבַּיִם"]}, {"w": "מִכְנָסַיִם", "s": "", "g": "m", "ph": "מִכְנָסַיִם כְּחֻלִּים", "alt": "מִכְנָסַיִם כְּחֻלּוֹת", "img": "img/b17_2.webp", "fam": "זוּגוֹת שֶׁל זָכָר", "rule": "זָכָר, וּבְרַבִּים: יִם", "why": "זוּג, וְזֶה זָכָר", "exc": false, "mates": ["מִשְׁקָפַיִם", "מִכְנָסַיִם", "מִסְפָּרַיִם", "גַּרְבַּיִם"]}, {"w": "מִסְפָּרַיִם", "s": "", "g": "m", "ph": "מִסְפָּרַיִם חַדִּים", "alt": "מִסְפָּרַיִם חַדּוֹת", "img": "img/b17_3.webp", "fam": "זוּגוֹת שֶׁל זָכָר", "rule": "זָכָר, וּבְרַבִּים: יִם", "why": "זוּג, וְזֶה זָכָר", "exc": false, "mates": ["מִשְׁקָפַיִם", "מִכְנָסַיִם", "מִסְפָּרַיִם", "גַּרְבַּיִם"]}, {"w": "גַּרְבַּיִם", "s": "גֶּרֶב", "g": "m", "ph": "גַּרְבַּיִם לְבָנִים", "alt": "גַּרְבַּיִם לְבָנוֹת", "img": "img/b17_4.webp", "fam": "זוּגוֹת שֶׁל זָכָר", "rule": "זָכָר, וּבְרַבִּים: יִם", "why": "זוּג, וְזֶה זָכָר", "exc": false, "mates": ["מִשְׁקָפַיִם", "מִכְנָסַיִם", "מִסְפָּרַיִם", "גַּרְבַּיִם"]}, {"w": "מַיִם", "s": "", "g": "m", "ph": "מַיִם קָרִים", "alt": "מַיִם קָרוֹת", "img": "img/b18_1.webp", "fam": "רַק בְּרַבִּים", "rule": "אֵין לָהֶן יָחִיד", "why": "אֵין לָהֶן יָחִיד, וְהֵן זָכָר", "exc": false, "mates": ["מַיִם", "שָׁמַיִם", "חַיִּים", "רַחֲמִים"]}, {"w": "שָׁמַיִם", "s": "", "g": "m", "ph": "שָׁמַיִם כְּחֻלִּים", "alt": "שָׁמַיִם כְּחֻלּוֹת", "img": "img/b18_2.webp", "fam": "רַק בְּרַבִּים", "rule": "אֵין לָהֶן יָחִיד", "why": "אֵין לָהֶן יָחִיד, וְהֵן זָכָר", "exc": false, "mates": ["מַיִם", "שָׁמַיִם", "חַיִּים", "רַחֲמִים"]}, {"w": "חַיִּים", "s": "", "g": "m", "ph": "חַיִּים טוֹבִים", "alt": "חַיִּים טוֹבוֹת", "img": "img/b18_3.webp", "fam": "רַק בְּרַבִּים", "rule": "אֵין לָהֶן יָחִיד", "why": "אֵין לָהֶן יָחִיד, וְהֵן זָכָר", "exc": false, "mates": ["מַיִם", "שָׁמַיִם", "חַיִּים", "רַחֲמִים"]}, {"w": "רַחֲמִים", "s": "", "g": "m", "ph": "רַחֲמִים רַבִּים", "alt": "רַחֲמִים רַבּוֹת", "img": "img/b18_4.webp", "fam": "רַק בְּרַבִּים", "rule": "אֵין לָהֶן יָחִיד", "why": "אֵין לָהֶן יָחִיד, וְהֵן זָכָר", "exc": false, "mates": ["מַיִם", "שָׁמַיִם", "חַיִּים", "רַחֲמִים"]}]};
+const ROUND = 12;
+const $ = id => document.getElementById(id);
+const store = {get(k, d){try{const v = localStorage.getItem('hh_' + k); return v == null ? d : JSON.parse(v)}catch(e){return d}},
+               set(k, v){try{localStorage.setItem('hh_' + k, JSON.stringify(v))}catch(e){}}};
+const GEN = {m:'זָכָר', f:'נְקֵבָה'};
+const PRON = {1:{m:'הוּא', f:'הִיא'}, 2:{m:'הֵם', f:'הֵן'}};
+const GOOD = ['נָכוֹן!', 'מְצֻיָּן!', 'יָפֶה מְאֹד!', 'כָּל הַכָּבוֹד!'];
+const nlet = w => w.replace(/[\u0591-\u05C7]/g, '').length;
+const shuffle = a => {for(let i = a.length - 1; i > 0; i--){const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]} return a};
+
+/* צלילים */
+let sound = store.get('snd', true), ac;
+function tone(fs, type){ if(!sound) return; try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  fs.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11;
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .28); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .3); }); }catch(e){} }
+const sGood = () => tone([660, 880], 'triangle'), sBad = () => tone([300, 240], 'sine'), sEnd = () => tone([523, 659, 784, 1046], 'triangle');
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>';
+function drawSnd(){ $('snd').innerHTML = SPK + (sound ? '<path d="M16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12"/>' : '<path d="M16 9l6 6M22 9l-6 6"/>') + '</svg>' + (sound ? 'צְלִיל' : 'בְּלִי צְלִיל'); }
+
+/* ניווט */
+function show(id){ document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+function drawBest(){ [1, 2, 3].forEach(l => { const b = store.get('best' + l, null); $('b' + l).textContent = b == null ? '' : 'הַשִּׂיא שֶׁלָּךְ: ' + b + ' מִתּוֹךְ 12'; }); }
+
+/* בחירת מילים: חצי זכר וחצי נקבה, קודם מילים שהיו קשות */
+function pick(pool){
+  const miss = store.get('miss', {});
+  const by = g => shuffle(pool.filter(x => x.g === g)).sort((a, b) => (miss[b.w] || 0) > 0 && !(miss[a.w] > 0) ? 1 : 0);
+  const take = (arr, n) => { const hard = arr.filter(x => miss[x.w] > 0).slice(0, 2), rest = arr.filter(x => !hard.includes(x)); return hard.concat(rest).slice(0, n); };
+  const nm = 5 + (Math.random() * 3 | 0);
+  let r = take(by('m'), nm).concat(take(by('f'), ROUND - nm));
+  shuffle(r);
+  for(let i = 2; i < r.length; i++) if(r[i].g === r[i-1].g && r[i].g === r[i-2].g){ const j = r.findIndex((x, k) => k > i && x.g !== r[i].g); if(j > 0) [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+
+let L, Q, qi, firstOk, seen, wrongs, retry, answered;
+function start(l){
+  L = l;
+  const pool = l === 1 ? D.A : l === 2 ? D.B : D.A.concat(D.B);
+  Q = pick(pool).map(x => ({x, re:false}));
+  qi = 0; firstOk = 0; seen = 0; wrongs = []; retry = new Set();
+  $('prog').innerHTML = '<i></i>'.repeat(ROUND);
+  Q.forEach(q => { const im = new Image(); im.src = q.x.img; });
+  show('play'); ask();
+}
+function setCard(x, reveal){
+  const c = $('card');
+  c.className = 'card' + (reveal ? ' ' + x.g : '');
+  $('pic').src = x.img;
+  const n = nlet(x.w);
+  $('word').className = 'word' + (n <= 7 ? '' : n <= 9 ? ' s2' : ' s3');
+  $('word').textContent = x.w;
+  if(!reveal){
+    $('fam').textContent = L === 3 ? 'מָה נָכוֹן לוֹמַר?' : L === 1 ? 'הוּא אוֹ הִיא?' : 'הֵם אוֹ הֵן?';
+    $('fr').textContent = ''; $('tag').textContent = ''; $('info').innerHTML = '';
+    return;
+  }
+  $('fam').textContent = x.fam; $('fr').textContent = x.rule; $('tag').textContent = GEN[x.g];
+  let h = '';
+  if(x.exc) h += '<div class="exc">' + (x.g === 'f' ? 'יוֹצֵאת' : 'יוֹצֵא') + ' מִן הַכְּלָל</div>';
+  h += '<div class="why">' + x.why + '</div>';
+  if(x.s) h += '<div class="say">' + x.w + ' ← ' + x.s + ' ← <b>' + GEN[x.g] + '</b></div>';
+  h += '<div class="say">אוֹמְרִים: <b>' + x.ph + '</b></div>';
+  h += '<div class="mt">בְּאוֹתָהּ מִשְׁפָּחָה: ' + x.mates.join(' · ') + '</div>';
+  $('info').innerHTML = h;
+}
+function drawProg(){
+  const is = $('prog').children;
+  for(let i = 0; i < ROUND; i++) is[i].className = '';
+  let k = 0; Q.forEach(q => { if(!q.re && q.done != null) is[k++].className = q.done ? 'ok' : 'no'; });
+  if(k < ROUND && !Q[qi].re) is[k].className = 'cur';
+  $('cnt').textContent = Math.max(1, Math.min(seen + (answered || Q[qi].re ? 0 : 1), ROUND)) + ' מִתּוֹךְ 12';
+}
+function ask(){
+  const q = Q[qi], x = q.x; answered = false;
+  setCard(x, false); drawProg();
+  $('fb').classList.remove('on');
+  $('ask').textContent = q.re ? 'עוֹד פַּעַם:' : '';
+  $('ask').style.display = q.re ? '' : 'none';
+  const o = $('opts'); o.className = 'opts' + (L === 3 ? ' ph' : '');
+  if(L === 3){
+    const ops = shuffle([{t:x.ph, ok:true}, {t:x.alt, ok:false}]);
+    o.innerHTML = ops.map((p, i) => '<button class="btn pb" data-ok="' + (p.ok ? 1 : 0) + '">' + p.t + '</button>').join('');
+  } else {
+    const P = PRON[L];
+    o.innerHTML = ['m', 'f'].map(g => '<button class="btn g' + g + '" data-ok="' + (x.g === g ? 1 : 0) + '"><span class="gb">' + P[g] + '<small>' + GEN[g] + '</small></span></button>').join('');
+  }
+  o.querySelectorAll('button').forEach(b => b.onclick = () => answer(b));
+}
+function answer(b){
+  if(answered) return; answered = true;
+  const q = Q[qi], x = q.x, ok = b.dataset.ok === '1';
+  const o = $('opts'); o.classList.add('done');
+  o.querySelectorAll('button').forEach(k => k.classList.add(k.dataset.ok === '1' ? 'right' : 'wrong'));
+  if(!q.re){
+    seen++; q.done = ok;
+    const miss = store.get('miss', {});
+    if(ok){ firstOk++; if(miss[x.w]) miss[x.w]--; if(!miss[x.w]) delete miss[x.w]; }
+    else { wrongs.push(x); miss[x.w] = (miss[x.w] || 0) + 2;
+      if(!retry.has(x.w)){ retry.add(x.w); Q.splice(Math.min(qi + 3, Q.length), 0, {x, re:true}); } }
+    store.set('miss', miss);
+  }
+  ok ? sGood() : sBad();
+  const c = $('card'); c.classList.add('flip');
+  setTimeout(() => { setCard(x, true); c.classList.remove('flip'); }, 180);
+  $('msg').className = 'msg ' + (ok ? 'good' : 'bad');
+  $('msg').textContent = ok ? GOOD[Math.random() * GOOD.length | 0] : 'לֹא נָכוֹן.';
+  $('again').textContent = (!ok && !q.re) ? 'הַמִּלָּה תַּחֲזֹר עוֹד מְעַט.' : '';
+  $('again').style.display = $('again').textContent ? '' : 'none';
+  $('next').textContent = qi === Q.length - 1 ? 'לַסִּיּוּם' : 'הָלְאָה ←';
+  $('fb').classList.add('on');
+  drawProg();
+  setTimeout(() => $('fb').scrollIntoView({behavior:'smooth', block:'nearest'}), 260);
+}
+function next(){
+  if(qi < Q.length - 1){ qi++; ask(); window.scrollTo({top:0, behavior:'smooth'}); return; }
+  finish();
+}
+function finish(){
+  const best = store.get('best' + L, null);
+  if(best == null || firstOk > best) store.set('best' + L, firstOk);
+  $('sc').textContent = firstOk;
+  $('endMsg').textContent = firstOk === 12 ? 'מֻשְׁלָם! אֶפְשָׁר לְנַסּוֹת אֶת הַשָּׁלָב הַבָּא.'
+    : firstOk >= 9 ? 'יָפֶה מְאֹד! עוֹד סִבּוּב, וְאוּלַי 12.'
+    : firstOk >= 6 ? 'טוֹב! הַמִּלִּים הַקָּשׁוֹת יַחְזְרוּ בַּסִּבּוּב הַבָּא.'
+    : 'כְּדַאי לִקְרֹא שׁוּב אֶת הַכְּלָלִים, וּלְשַׂחֵק עוֹד סִבּוּב.';
+  $('missWrap').style.display = wrongs.length ? '' : 'none';
+  $('chips').innerHTML = wrongs.map(x => '<span class="' + x.g + '">' + (L === 3 ? x.ph : x.w) + '</span>').join('');
+  sEnd(); show('end');
+}
+
+document.querySelectorAll('.lvl').forEach(b => b.onclick = () => start(+b.dataset.l));
+$('next').onclick = next;
+$('quit').onclick = () => { drawBest(); show('menu'); };
+$('again2').onclick = () => start(L);
+$('home').onclick = () => { drawBest(); show('menu'); };
+$('toRules').onclick = () => show('rules');
+$('back').onclick = () => show('menu');
+$('snd').onclick = () => { sound = !sound; store.set('snd', sound); drawSnd(); };
+drawSnd(); drawBest();
+</script>
+</body>
+</html>
