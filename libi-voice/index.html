@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קול לליבי</title>
+<meta name="claude:search" content="דף לבחירת קול לדמות של ילדה בסרט אנימציה: אותו משפט בשמונה קולות, עם נגן וכפתור בחירה לכל קול, וכפתור להעתקת הבחירה. עיצוב שמיים עם מטוס.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff8f1,#0f1a33);--card:light-dark(#ffffff,#18264a);--line:light-dark(#efdccb,#2a3b66);
+  --ink:light-dark(#14224A,#eef3ff);--soft:light-dark(#4a5a85,#a9b8de);--sky:light-dark(#cfeaf7,#14224A);
+  --acc:#E0762F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Varela Round",Arial,sans-serif;overflow-x:clip;padding-bottom:120px}
+button{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{position:relative;min-height:min(52vh,430px);display:flex;align-items:flex-end;
+  background:linear-gradient(180deg,rgba(20,34,74,0) 35%,rgba(20,34,74,.72) 100%),url(img/plane.jpg) center 40%/cover no-repeat,#f3c9a6}
+.hero div{max-width:1100px;margin:0 auto;width:100%;padding:24px 20px 26px;color:#fff}
+h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:400;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.hero p{margin:10px 0 0;font-size:18px;max-width:640px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+main{max-width:1100px;margin:0 auto;padding:0 16px}
+section{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding:40px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.who img{width:100%;display:block;border:4px solid var(--c);background:var(--sky)}
+.who .plane{aspect-ratio:3/4;object-fit:cover}
+.who h2{margin:14px 0 4px;font-size:34px;line-height:1.05;font-weight:400;color:var(--c)}
+.who q{display:block;color:var(--soft);font-size:16px}
+h3{margin:22px 0 8px;font-size:17px;font-weight:400;color:var(--soft)}
+h3:first-child{margin-top:0}
+.note{margin:-4px 0 10px;font-size:15px;color:var(--soft)}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;
+  background:var(--card);border:2px solid var(--line);transition:border-color .2s,background .2s}
+.row.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.play{width:48px;height:48px;border:0;background:var(--c);color:#fff;cursor:pointer;display:grid;place-items:center}
+.play svg{width:20px;height:20px;fill:currentColor}
+.name{font-size:17px}
+.desc{font-size:14px;color:var(--soft)}
+.bar{height:4px;background:var(--line);margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--c)}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vb{min-height:40px;min-width:44px;padding:0 10px;border:2px solid var(--c);background:transparent;color:var(--c);cursor:pointer;font-size:15px}
+.vb.playing{background:var(--c);color:#fff}
+.sp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;margin-bottom:8px;background:var(--card);border:2px solid var(--line)}
+.sp.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.sp.on .pick{background:var(--c);color:#fff}
+.pick{min-height:44px;padding:0 16px;border:2px solid var(--c);background:transparent;color:var(--c);cursor:pointer;white-space:nowrap}
+.row.on .pick{background:var(--c);color:#fff}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--soft);font-size:15px;padding:10px 0;min-height:44px}
+footer{position:fixed;inset-inline:0;bottom:0;background:var(--ink);color:var(--bg);z-index:5}
+footer div{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+#sum{flex:1 1 320px;font-size:16px}
+#sum b{font-weight:400;color:var(--acc)}
+#warn{flex-basis:100%;font-size:14px;color:#ffd2b3;display:none}
+#copy{min-height:46px;padding:0 22px;border:0;background:var(--acc);color:#fff;cursor:pointer;font-size:17px}
+@media(max-width:700px){section{grid-template-columns:minmax(0,1fr);gap:16px}
+  .who{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}.who h2{margin-top:0}
+  .row{grid-template-columns:48px minmax(0,1fr)}.pick{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.row{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div>
+  <h1>קול חדש לליבי</h1>
+  <p>לכל קול יש משפט מלא, ועוד ארבעה כתיבים של "תסתכלי" ו"פירה-מידות". לבחור קול אחד וכתיב אחד, ולהעתיק.</p>
+</div></header>
+<main id="list"></main>
+<footer><div>
+  <div id="sum"></div>
+  <button id="copy" type="button">העתקת הבחירות</button>
+</div></footer>
+<script>
+{
+const chars = [
+  {id: "libi", h: "ליבי", c: "#8a4fd1", img: "img/libi.jpg", q: "רחלי, תסתכלי! פירה-מידות! לא גלידות, פירה-מידות! במצרים!",
+   groups: [{t: "שמונה קולות חדשים לליבי", note: "הכפתור הגדול משמיע את המשפט המלא, וכפתורי הכתיב משמיעים רק "רחלי, תסתכלי! פירה-מידות!" בכל כתיב. הקולות מסודרים מהנמוך לגבוה, וכדאי שליבי תישמע שונה מרחלי.", items: [
+     {k: "emmaline", n: "קול 1", d: "בוגר יותר, רגוע וברור"},
+     {k: "piku", n: "קול 2", d: "ילדותי ודרמטי"},
+     {k: "gudiya", n: "קול 3", d: "תמים ומלא פליאה"},
+     {k: "sunny", n: "קול 4", d: "שמח ובהיר"},
+     {k: "chutki", n: "קול 5", d: "קופצני וצוחק"},
+     {k: "mini", n: "קול 6", d: "חמוד ומלא אנרגיה"},
+     {k: "candy", n: "קול 7", d: "מתוק ונלהב"},
+     {k: "munni", n: "קול 8", d: "הכי גבוה, ילדה קטנה ושמחה"}]},
+     {t: "להשוואה", items: [
+     {k: "lily", n: "לילי (הקול הנוכחי של ליבי)", d: "הקול שלא אהבת"},
+     {k: "lulu", n: "לולו (הקול של רחלי)", d: "לא לבחירה, רק לשמוע את ההבדל"}]}]}
+];
+const SP = [
+  {s: "a", n: "א", d: "תִּסְתַּכְּלִי, פִּירָה-מִידוֹת (כתיב רגיל עם ניקוד)"},
+  {s: "b", n: "ב", d: "תִּיסְתַּקְלִי, פִּי-רָה-מִי-דוֹת (מפורק להברות)"},
+  {s: "c", n: "ג", d: "באותיות אנגליות: tistakli, piraMIdot"},
+  {s: "d", n: "ד", d: "תִּסְתַּקְּלִי, פִּירָה, מִידוֹת (עם עצירה קטנה)"}];
+const ico = {play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
+const KEY = "nisa-tfila-libi-voice";
+let picks = {};
+try { picks = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+
+const row = (ch, it) => `<div class="row" data-c="${ch.id}" data-k="${it.k}">
+  <button class="play" type="button" aria-label="השמעה: ${it.n}">${ico.play}</button>
+  <div><div class="name">${it.n}</div><div class="desc">${it.d}</div><div class="bar"><i></i></div>${["lily","lulu"].includes(it.k)?"":`<div class="vars">${SP.map(v=>`<button class="vb" type="button" data-s="${v.s}" aria-label="כתיב ${v.n}, ${it.n}">כתיב ${v.n}</button>`).join("")}</div>`}</div>
+  <button class="pick" type="button">לבחור בזה</button></div>`;
+const grp = (ch, g) => {
+  const body = (g.note ? `<p class="note">${g.note}</p>` : "") + g.items.map(it => row(ch, it)).join("");
+  return g.more ? `<details><summary>${g.t}</summary>${body}</details>` : (g.t ? `<h3>${g.t}</h3>` : "") + body;
+};
+document.getElementById("list").innerHTML = chars.map(ch => `<section id="${ch.id}" style="--c:${ch.c}">
+  <div class="who"><img src="${ch.img}" alt="${ch.h}"${ch.plane ? ' class="plane"' : ""}><div><h2>${ch.h}</h2><q>${ch.q}</q></div></div>
+  <div>${ch.groups.map(g => grp(ch, g)).join("")}</div></section>`).join("");
+
+document.getElementById("list").insertAdjacentHTML("beforeend", `<section id="spell" style="--c:#8a4fd1">
+  <div class="who"><div><h2>כתיב</h2><q>איזה כתיב נשמע הכי נכון? אפשר להשוות בכפתורי הכתיב בכל קול.</q></div></div>
+  <div>${SP.map(v => `<div class="sp" data-s="${v.s}"><div><div class="name">כתיב ${v.n}</div><div class="desc">${v.d}</div></div><button class="pick" type="button">לבחור בזה</button></div>`).join("")}</div></section>`);
+const label = (c, k) => {
+  const ch = chars.find(x => x.id === c);
+  for (const g of ch.groups) { const it = g.items.find(i => i.k === k); if (it) return it.n; }
+  return "";
+};
+const spN = () => { const v = SP.find(x => x.s === picks.spell); return v ? "כתיב " + v.n : ""; };
+const draw = () => {
+  document.querySelectorAll(".row").forEach(r => {
+    const on = picks[r.dataset.c] === r.dataset.k;
+    r.classList.toggle("on", on);
+    r.querySelector(".pick").textContent = on ? "נבחר" : "לבחור בזה";
+  });
+  document.getElementById("sum").innerHTML = chars.map(ch =>
+    `${ch.h}: <b>${label(ch.id, picks[ch.id]) || "עוד לא נבחר"}</b>`).join(" &nbsp;·&nbsp; ") + ` &nbsp;·&nbsp; כתיב: <b>${spN() || "עוד לא נבחר"}</b>`;
+  document.querySelectorAll(".sp").forEach(r => { const on = picks.spell === r.dataset.s; r.classList.toggle("on", on); r.querySelector(".pick").textContent = on ? "נבחר" : "לבחור בזה"; });
+  
+};
+
+const audio = new Audio();
+let cur = null;
+const stop = () => { if (cur) { cur.querySelector(".play").innerHTML = ico.play; cur.querySelector(".bar i").style.width = "0"; } cur = null; };
+audio.addEventListener("timeupdate", () => { if (cur && audio.duration) cur.querySelector(".bar i").style.width = (audio.currentTime / audio.duration * 100) + "%"; });
+audio.addEventListener("ended", () => { stop(); document.querySelectorAll(".vb.playing").forEach(b => b.classList.remove("playing")); });
+
+document.getElementById("list").addEventListener("click", e => {
+  const sp = e.target.closest(".sp");
+  if (sp && e.target.closest(".pick")) { picks.spell = picks.spell === sp.dataset.s ? undefined : sp.dataset.s; try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (err) {} draw(); return; }
+  const r = e.target.closest(".row"); if (!r) return;
+  const vb = e.target.closest(".vb");
+  if (vb) { stop(); document.querySelectorAll(".vb.playing").forEach(b => b.classList.remove("playing"));
+    audio.src = `audio/${r.dataset.c}-${r.dataset.k}-${vb.dataset.s}.mp3`; vb.classList.add("playing");
+    audio.play().catch(() => {}); return; }
+  if (e.target.closest(".play")) { document.querySelectorAll(".vb.playing").forEach(b => b.classList.remove("playing"));
+    if (cur === r && !audio.paused) { audio.pause(); r.querySelector(".play").innerHTML = ico.play; return; }
+    if (cur !== r) { stop(); audio.src = `audio/${r.dataset.c}-${r.dataset.k}.mp3`; cur = r; }
+    audio.play().then(() => { r.querySelector(".play").innerHTML = ico.pause; }).catch(() => {});
+  } else if (e.target.closest(".pick")) {
+    picks[r.dataset.c] = picks[r.dataset.c] === r.dataset.k ? undefined : r.dataset.k;
+    try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (err) {}
+    draw();
+  }
+});
+
+document.getElementById("copy").addEventListener("click", async () => {
+  const txt = "הקול שבחרתי לליבי:\n" + chars.map(ch => `${ch.h}: ${label(ch.id, picks[ch.id]) || "עוד לא נבחר"}`).join("\n") + "\nכתיב: " + (spN() || "עוד לא נבחר");
+  const b = document.getElementById("copy");
+  try { await navigator.clipboard.writeText(txt); b.textContent = "הועתק"; } catch (err) { b.textContent = "לא הצליח להעתיק"; }
+  setTimeout(() => { b.textContent = "העתקת הבחירות"; }, 2200);
+});
+document.querySelectorAll('details').forEach(d => { if (d.querySelector('.row.on')) d.open = true; });
+draw();
+document.querySelectorAll('details').forEach(d => { if (d.querySelector('.row.on')) d.open = true; });
+}
+</script>
+</body>
+</html>
