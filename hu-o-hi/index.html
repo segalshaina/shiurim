@@ -145,7 +145,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 </section>
 
 <section class="scr" id="menu">
- <div class="hello"><span id="hi"></span><button id="swap">לֹא אֲנִי</button></div>
+ <div class="hello"><span id="hi"></span></div>
  <img class="logo" src="img/logo.webp" alt="הוּא אוֹ הִיא?" style="margin-top:4px;width:70%">
  <div class="sub">מִשְׂחַק תִּרְגּוּל: זָכָר אוֹ נְקֵבָה</div>
  <div class="know">
@@ -392,7 +392,6 @@ function enter(){
 }
 $('enter').onclick = enter;
 $('nm').onkeydown = e => { if(e.key === 'Enter') enter(); };
-$('swap').onclick = () => { $('nm').value = ''; show('login'); setTimeout(() => $('nm').focus(), 100); };
 drawSnd();
 if(USER){ toMenu(); if(us.get('pending', false)) report(); } else show('login');
 </script>
