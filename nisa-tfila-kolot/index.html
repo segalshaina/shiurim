@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הקולות של ניסע תפילה</title>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f1;--card:#fff;--line:#efdccb;--ink:#14224A;--soft:#4a5a85;--acc:#E0762F;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Varela Round",Arial,sans-serif;padding-bottom:110px;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{min-height:min(46vh,380px);display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(20,34,74,0) 35%,rgba(20,34,74,.75) 100%),url(img/plane.jpg) center 40%/cover no-repeat,#f3c9a6}
+.hero div{max-width:1000px;margin:0 auto;width:100%;padding:24px 20px;color:#fff}
+h1{margin:0;font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:400;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.hero p{margin:10px 0 0;font-size:18px;max-width:620px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+main{max-width:1000px;margin:0 auto;padding:0 16px}
+section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;padding:36px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.who img{width:100%;display:block;border:4px solid var(--c);aspect-ratio:3/4;object-fit:cover}
+.who h2{margin:12px 0 2px;font-size:32px;font-weight:400;color:var(--c);line-height:1.1}
+.who span{color:var(--soft);font-size:15px}
+h3{margin:18px 0 8px;font-size:17px;font-weight:400;color:var(--soft)}
+h3:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:12px;padding:8px 12px;margin-bottom:8px;background:var(--card);border:2px solid var(--line)}
+.row.playing{border-color:var(--c)}
+.play{width:44px;height:44px;border:0;background:var(--c);color:#fff;cursor:pointer;display:grid;place-items:center}
+.play svg{width:18px;height:18px;fill:currentColor}
+.bar{height:3px;background:var(--line);margin-top:5px}.bar i{display:block;height:100%;width:0;background:var(--c)}
+.fb{margin-top:16px;padding:14px;border:2px dashed var(--c);background:color-mix(in srgb,var(--c) 6%,var(--card))}
+.fb p{margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 16px;border:2px solid var(--c);background:transparent;color:var(--c);cursor:pointer}
+.opt.on{background:var(--c);color:#fff}
+textarea{width:100%;margin-top:10px;min-height:64px;padding:8px 10px;border:2px solid var(--line);background:#fff;resize:vertical}
+footer{position:fixed;inset-inline:0;bottom:0;background:var(--ink);color:#fff;z-index:5}
+footer div{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#sum{flex:1 1 300px;font-size:15px}
+#copy{min-height:46px;padding:0 22px;border:0;background:var(--acc);color:#fff;cursor:pointer;font-size:17px}
+@media(max-width:700px){section{grid-template-columns:minmax(0,1fr);gap:14px}
+ .who{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;align-items:center}.who h2{margin-top:0}}
+</style>
+</head>
+<body>
+<header class="hero"><div>
+  <h1>הקולות של ניסע תפילה</h1>
+  <p>רחלי, ליבי והכרוז. להקשיב לכמה משפטים מכל דמות, לסמן מה אהבת ולשלוח לי.</p>
+</div></header>
+<main id="list"></main>
+<footer><div><div id="sum"></div><button id="copy" type="button">העתקת התשובות</button></div></footer>
+<script>
+{
+const chars = [
+  {id: "rachel", h: "רחלי", c: "#1f9e99", img: "img/rachel.jpg", sub: "כמה משפטים מהסרט",
+   groups: [{items: [
+     ["rachel-01", "ליבי, בואי! חייבים להזדרז, הטיסה שלנו עוד מעט ממריאה!"],
+     ["rachel-10", "יואו! הנה המטוס שלנו!"],
+     ["rachel-12", "ליבי, תראי, מרשמלו!"],
+     ["rachel-x1", "אמאאא! המטוס מתגלץ!"],
+     ["rachel-22", "אה, נכון! אסתר המלכה! יואו, אני מתרגשת! ליבי, תחזיקי חזק!"],
+     ["rachel-35", "אה, רחל אמנו! את יודעת שגם לי קוראים רחל?"]]}],
+   ask: "מה דעתך על הקול של רחלי?", opts: ["אוהבת", "צריך קול אחר"]},
+  {id: "libi", h: "ליבי", c: "#8a4fd1", img: "img/libi.jpg", sub: "כמה משפטים מהסרט",
+   groups: [{items: [
+     ["libi-05", "כן, זה אנחנו, ליבי ורחלי!"],
+     ["libi-13", "זה לא מרשמלו, זו שמיכת פוך!"],
+     ["libi-14", "רחלי, תסתכלי! פירמידות!"],
+     ["libi-15", "לא גלידות, פירמידות! במצרים!"],
+     ["libi-17", "וואי, רחלי, המטוס נוחת!"],
+     ["libi-33", "גם אני אתפלל מחר בכיתה מתוך הסידור, ממש כמו הרבי!"],
+     ["libi-40", "להתראות! היה לנו ממש כיף איתכן!"]]}],
+   ask: "מה דעתך על הקול של ליבי?", opts: ["אוהבת", "צריך קול אחר"]},
+  {id: "karoz", h: "הכרוז", c: "#E0762F", img: "img/plane.jpg", sub: "שתי אפשרויות: אישה או גבר",
+   groups: [
+    {t: "כרוזית (אישה)", items: [
+     ["woman-01", "נוסעים יקרים, טיסת ניסע תפילה תצא בעוד מספר דקות. נא לגשת לשער השמיים."],
+     ["woman-02", "נוסעים יקרים, אנו חולפים כעת מעל מצרים..."],
+     ["woman-03", "נוסעים יקרים, אנו בדרך לשושן הבירה, אשר נמצאת בפרס..."]]},
+    {t: "כרוז (גבר)", items: [
+     ["man-01", "נוסעים יקרים, טיסת ניסע תפילה תצא בעוד מספר דקות. נא לגשת לשער השמיים."],
+     ["man-02", "נוסעים יקרים, אנו חולפים כעת מעל מצרים..."],
+     ["man-03", "נוסעים יקרים, אנו בדרך לשושן הבירה, אשר נמצאת בפרס..."]]}],
+   ask: "איזה כרוז מתאים יותר?", opts: ["אישה", "גבר"]}
+];
+const ico = {play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
+const KEY = "nisa-tfila-dini-listen";
+let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const list = document.getElementById("list");
+list.innerHTML = chars.map(ch => `<section style="--c:${ch.c}" data-c="${ch.id}">
+  <div class="who"><img src="${ch.img}" alt="${ch.h}"><div><h2>${ch.h}</h2><span>${ch.sub}</span></div></div>
+  <div>${ch.groups.map(g => (g.t ? `<h3>${g.t}</h3>` : "") + g.items.map(([f, t]) => `<div class="row" data-f="${f}">
+    <button class="play" type="button" aria-label="השמעה">${ico.play}</button><div>${t}<div class="bar"><i></i></div></div></div>`).join("")).join("")}
+  <div class="fb"><p>${ch.ask}</p><div class="opts">${ch.opts.map(o => `<button class="opt" type="button" data-o="${o}">${o}</button>`).join("")}</div>
+  <textarea data-n="${ch.id}" placeholder="הערות (לא חובה)">${st[ch.id + "_n"] || ""}</textarea></div></div></section>`).join("");
+const draw = () => {
+  list.querySelectorAll("section").forEach(s => s.querySelectorAll(".opt").forEach(b => b.classList.toggle("on", st[s.dataset.c] === b.dataset.o)));
+  document.getElementById("sum").textContent = chars.map(ch => `${ch.h}: ${st[ch.id] || "עוד לא סומן"}`).join(" · ");
+};
+const audio = new Audio(); let cur = null;
+const stop = () => { if (cur) { cur.classList.remove("playing"); cur.querySelector(".play").innerHTML = ico.play; cur.querySelector(".bar i").style.width = "0"; } cur = null; };
+audio.addEventListener("timeupdate", () => { if (cur && audio.duration) cur.querySelector(".bar i").style.width = (audio.currentTime / audio.duration * 100) + "%"; });
+audio.addEventListener("ended", stop);
+list.addEventListener("click", e => {
+  const p = e.target.closest(".play");
+  if (p) { const r = p.closest(".row");
+    if (cur === r && !audio.paused) { audio.pause(); p.innerHTML = ico.play; return; }
+    if (cur !== r) { stop(); audio.src = `audio/${r.dataset.f}.mp3`; cur = r; r.classList.add("playing"); }
+    audio.play().then(() => { p.innerHTML = ico.pause; }).catch(() => {}); return; }
+  const o = e.target.closest(".opt");
+  if (o) { const c = o.closest("section").dataset.c; st[c] = st[c] === o.dataset.o ? undefined : o.dataset.o; save(); draw(); }
+});
+list.addEventListener("input", e => { const t = e.target.closest("textarea"); if (t) { st[t.dataset.n + "_n"] = t.value; save(); } });
+document.getElementById("copy").addEventListener("click", async () => {
+  const txt = "הקולות של ניסע תפילה:\n" + chars.map(ch => `${ch.h}: ${st[ch.id] || "עוד לא סומן"}` + (st[ch.id + "_n"] ? ` (${st[ch.id + "_n"]})` : "")).join("\n");
+  const b = document.getElementById("copy");
+  try { await navigator.clipboard.writeText(txt); b.textContent = "הועתק, אפשר להדביק בוואטסאפ"; } catch (err) { b.textContent = "לא הצליח להעתיק"; }
+  setTimeout(() => { b.textContent = "העתקת התשובות"; }, 2600);
+});
+draw();
+}
+</script>
+</body>
+</html>
