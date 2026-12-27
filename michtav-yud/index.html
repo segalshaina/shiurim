@@ -226,6 +226,8 @@ function render(lang) {
   h += `<div class="greet"><span>${esc(b[0][0])}</span></div>`;
   h += `<p class="mazal"><span>${esc(b[1][0])}</span></p>`;
   h += b.slice(2).map(para).join("");
+  const close = ru ? d.ru.close : d.close;
+  if (close) h += para(close);
   h += `<div class="sign">${sign.map(esc).join("<br>")}</div>`;
   h += `<div class="ldood ld2"><img src="assets/${d.doodles[1]}.png" alt=""></div>`;
   if (d.ps && !ru) h += `<div class="ps"><h3>נ.ב.</h3>${d.ps.map(para).join("")}</div>`;
