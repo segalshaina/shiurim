@@ -109,17 +109,51 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .xr b{display:block;font-family:Rubik;font-weight:700;font-size:15px}
 .xr.m b{color:var(--md)}.xr.f b{color:var(--fd)}
 .xr small{color:#777;font-size:13px}
+/* כניסה ומונה */
+.login{text-align:center;padding-top:10px}
+.login .logo{width:70%;margin-top:30px}
+.login label{display:block;font-family:Rubik;font-weight:900;font-size:22px;color:var(--pd);margin:8px 0 12px}
+.login input{width:100%;font-family:inherit;font-size:20px;padding:12px;border:3px solid var(--ink);background:#fff;text-align:center;outline:none;box-shadow:5px 5px 0 var(--ink);margin-bottom:8px}
+.login input:focus{border-color:var(--p)}
+.login .hint{font-size:14px;color:#666;margin:0 0 18px}
+.login .err{color:var(--fd);font-size:15px;min-height:22px;margin-bottom:6px}
+.hello{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px;font-family:Rubik;font-weight:700;font-size:17px;color:var(--pd)}
+.hello button{border:0;background:none;font-size:14px;color:#666;text-decoration:underline;padding:4px}
+.know{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 12px 12px;margin-bottom:18px}
+.know .kt{display:flex;justify-content:space-between;align-items:baseline;font-family:Rubik;font-weight:900;font-size:18px}
+.know .kt b{font-size:24px;color:var(--p)}
+.kbar{height:16px;border:2px solid var(--ink);background:#fff;margin:8px 0 6px;position:relative;overflow:hidden}
+.kbar i{position:absolute;top:0;bottom:0;right:0;background:var(--p);transition:width .6s}
+.know .ks{font-size:14px;color:#555;display:flex;justify-content:space-between}
+.know .kn{font-size:12.5px;color:#777;margin-top:4px}
+.end .nk{font-size:17px;margin:0 0 16px;color:var(--pd)}
 /* רווח קטן בין אותיות כדי שהשורוק לא יידבק לאות שלפניו */
-.hb,.t,.fam,.tag,.pb,.msg,.chips span,.end h2,.rules h2,.box h3,.ask,.sub,.btn.pr,.exc{letter-spacing:1px}
+.hb,.t,.fam,.hello,.know .kt,.login label,.tag,.pb,.msg,.chips span,.end h2,.rules h2,.box h3,.ask,.sub,.btn.pr,.exc{letter-spacing:1px}
 </style>
 </head>
 <body>
 <div class="app">
 <span class="bsd">בס״ד</span>
 
-<section class="scr on" id="menu">
+<section class="scr login" id="login">
  <img class="logo" src="img/logo.webp" alt="הוּא אוֹ הִיא?">
+ <label for="nm">מָה הַשֵּׁם שֶׁלָּךְ?</label>
+ <input id="nm" autocomplete="name" placeholder="שֵׁם פְּרָטִי וְשֵׁם מִשְׁפָּחָה" maxlength="40">
+ <div class="hint">כְּדֵי שֶׁהַמּוֹרָה תִּרְאֶה אֶת הַהִתְקַדְּמוּת שֶׁלָּךְ</div>
+ <div class="err" id="nmErr"></div>
+ <button class="btn pr" id="enter">כְּנִיסָה</button>
+</section>
+
+<section class="scr" id="menu">
+ <div class="hello"><span id="hi"></span><button id="swap">לֹא אֲנִי</button></div>
+ <img class="logo" src="img/logo.webp" alt="הוּא אוֹ הִיא?" style="margin-top:4px;width:70%">
  <div class="sub">מִשְׂחַק תִּרְגּוּל: זָכָר אוֹ נְקֵבָה</div>
+ <div class="know">
+  <div class="kt"><span>הַמִּלִּים שֶׁאֲנִי יוֹדַעַת</span><span><b id="kn">0</b> מִתּוֹךְ 124</span></div>
+  <div class="kbar"><i id="kbar" style="width:0"></i></div>
+  <div class="ks"><span id="kA"></span><span id="kB"></span></div>
+  <div class="kn">מִלָּה נִסְפֶּרֶת אַחֲרֵי שְׁתֵּי תְּשׁוּבוֹת נְכוֹנוֹת בָּרָצִף.</div>
+ </div>
  <button class="btn lvl" data-l="1"><span class="no">א</span><span><div class="t">יָחִיד</div><div class="d">הוּא אוֹ הִיא?</div><div class="best" id="b1"></div></span></button>
  <button class="btn lvl" data-l="2"><span class="no">ב</span><span><div class="t">רַבִּים</div><div class="d">הֵם אוֹ הֵן?</div><div class="best" id="b2"></div></span></button>
  <button class="btn lvl" data-l="3"><span class="no">ג</span><span><div class="t">עִם תֹּאַר</div><div class="d">מָה נָכוֹן לוֹמַר?</div><div class="best" id="b3"></div></span></button>
@@ -150,6 +184,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
  <h2>סִיַּמְתְּ סִבּוּב!</h2>
  <div class="score"><b id="sc"></b><span>מִתּוֹךְ 12, בַּפַּעַם הָרִאשׁוֹנָה</span></div>
  <p id="endMsg"></p>
+ <div class="nk" id="nk"></div>
  <div id="missWrap"><div class="hb" style="margin-bottom:8px">מִלִּים לַחֲזָרָה:</div><div class="chips" id="chips"></div></div>
  <button class="btn pr" id="again2">עוֹד סִבּוּב</button>
  <button class="btn" id="home">לְכָל הַשְּׁלַבִּים</button>
@@ -182,6 +217,33 @@ const nlet = w => w.replace(/[\u0591-\u05C7]/g, '').length;
 const shuffle = a => {for(let i = a.length - 1; i > 0; i--){const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]} return a};
 
 /* צלילים */
+let USER = store.get('user', '');
+const us = {get:(k, d) => store.get('u_' + USER + '_' + k, d), set:(k, v) => store.set('u_' + USER + '_' + k, v)};
+const SHEET = 'https://script.google.com/macros/s/AKfycbzgc76lkxPj4H22AN3I1wsunksVCnGGkOqKXomWuTbAMpOUnK_vszpCg-KpfB51Aep8/exec';
+const isKnown = r => r && r.s >= 2;
+function countKnown(){
+  const W = us.get('words', {});
+  const a = D.A.filter(x => isKnown(W[x.w])).length, b = D.B.filter(x => isKnown(W[x.w])).length;
+  return {a, b, all:a + b};
+}
+function drawKnown(){
+  const k = countKnown();
+  $('hi').textContent = 'שָׁלוֹם, ' + USER;
+  $('kn').textContent = k.all; $('kbar').style.width = (k.all / 124 * 100) + '%';
+  $('kA').textContent = 'יָחִיד: ' + k.a + ' מִתּוֹךְ 52'; $('kB').textContent = 'רַבִּים: ' + k.b + ' מִתּוֹךְ 72';
+}
+function report(){
+  if(!SHEET.startsWith('http') || !USER) return;
+  const k = countKnown(), W = us.get('words', {});
+  const hard = D.A.concat(D.B).filter(x => W[x.w] && W[x.w].x > 0 && !isKnown(W[x.w])).map(x => x.w);
+  const p = {name:USER, known:k.all, a:k.a, b:k.b, rounds:us.get('rounds', 0),
+             b1:us.get('best1', ''), b2:us.get('best2', ''), b3:us.get('best3', ''), hard:hard.join(' · ')};
+  us.set('pending', true);
+  // שליחה אחת אחרי השנייה, כדי שנתון ישן לא ידרוס נתון חדש בגיליון
+  sendChain = sendChain.then(() => fetch(SHEET, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(p)})
+    .then(() => us.set('pending', false)).catch(() => {}));
+}
+let sendChain = Promise.resolve();
 let sound = store.get('snd', true), ac;
 function tone(fs, type){ if(!sound) return; try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)();
   fs.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11;
@@ -193,13 +255,16 @@ function drawSnd(){ $('snd').innerHTML = SPK + (sound ? '<path d="M16 9c1.5 1.5 
 
 /* ניווט */
 function show(id){ document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
-function drawBest(){ [1, 2, 3].forEach(l => { const b = store.get('best' + l, null); $('b' + l).textContent = b == null ? '' : 'הַשִּׂיא שֶׁלָּךְ: ' + b + ' מִתּוֹךְ 12'; }); }
+function drawBest(){ [1, 2, 3].forEach(l => { const b = us.get('best' + l, null); $('b' + l).textContent = b == null ? '' : 'הַשִּׂיא שֶׁלָּךְ: ' + b + ' מִתּוֹךְ 12'; }); }
 
 /* בחירת מילים: חצי זכר וחצי נקבה, קודם מילים שהיו קשות */
 function pick(pool){
-  const miss = store.get('miss', {});
-  const by = g => shuffle(pool.filter(x => x.g === g)).sort((a, b) => (miss[b.w] || 0) > 0 && !(miss[a.w] > 0) ? 1 : 0);
-  const take = (arr, n) => { const hard = arr.filter(x => miss[x.w] > 0).slice(0, 2), rest = arr.filter(x => !hard.includes(x)); return hard.concat(rest).slice(0, n); };
+  const miss = us.get('miss', {}), W = us.get('words', {});
+  const by = g => shuffle(pool.filter(x => x.g === g));
+  // סדר: עד 2 מילים שהיו קשות, עד 3 מילים לאישור (נכונה פעם אחת), מילים חדשות, שאר מה שעוד לא יודעת, ובסוף מה שכבר יודעת
+  const take = (arr, n) => { const hard = arr.filter(x => miss[x.w] > 0).slice(0, 2), rest = arr.filter(x => !hard.includes(x));
+    const conf = rest.filter(x => W[x.w] && W[x.w].s === 1).slice(0, 3), r2 = rest.filter(x => !conf.includes(x));
+    return hard.concat(conf, r2.filter(x => !W[x.w]), r2.filter(x => W[x.w] && !isKnown(W[x.w])), r2.filter(x => isKnown(W[x.w]))).slice(0, n); };
   const nm = 5 + (Math.random() * 3 | 0);
   let r = take(by('m'), nm).concat(take(by('f'), ROUND - nm));
   shuffle(r);
@@ -207,12 +272,12 @@ function pick(pool){
   return r;
 }
 
-let L, Q, qi, firstOk, seen, wrongs, retry, answered;
+let L, Q, qi, firstOk, seen, wrongs, retry, answered, knownBefore;
 function start(l){
   L = l;
   const pool = l === 1 ? D.A : l === 2 ? D.B : D.A.concat(D.B);
   Q = pick(pool).map(x => ({x, re:false}));
-  qi = 0; firstOk = 0; seen = 0; wrongs = []; retry = new Set();
+  qi = 0; firstOk = 0; seen = 0; wrongs = []; retry = new Set(); knownBefore = countKnown().all;
   $('prog').innerHTML = '<i></i>'.repeat(ROUND);
   Q.forEach(q => { const im = new Image(); im.src = q.x.img; });
   show('play'); ask();
@@ -268,11 +333,14 @@ function answer(b){
   o.querySelectorAll('button').forEach(k => k.classList.add(k.dataset.ok === '1' ? 'right' : 'wrong'));
   if(!q.re){
     seen++; q.done = ok;
-    const miss = store.get('miss', {});
+    const miss = us.get('miss', {}), W = us.get('words', {});
+    const r = W[x.w] || {s:0, c:0, x:0};
+    if(ok){ r.s++; r.c++; } else { r.s = 0; r.x++; }
+    W[x.w] = r; us.set('words', W);
     if(ok){ firstOk++; if(miss[x.w]) miss[x.w]--; if(!miss[x.w]) delete miss[x.w]; }
     else { wrongs.push(x); miss[x.w] = (miss[x.w] || 0) + 2;
       if(!retry.has(x.w)){ retry.add(x.w); Q.splice(Math.min(qi + 3, Q.length), 0, {x, re:true}); } }
-    store.set('miss', miss);
+    us.set('miss', miss);
   }
   ok ? sGood() : sBad();
   const c = $('card'); c.classList.add('flip');
@@ -291,8 +359,12 @@ function next(){
   finish();
 }
 function finish(){
-  const best = store.get('best' + L, null);
-  if(best == null || firstOk > best) store.set('best' + L, firstOk);
+  const best = us.get('best' + L, null);
+  if(best == null || firstOk > best) us.set('best' + L, firstOk);
+  us.set('rounds', us.get('rounds', 0) + 1);
+  const kn = countKnown().all, nw = kn - knownBefore;
+  $('nk').textContent = 'עַכְשָׁו אֲנִי יוֹדַעַת ' + kn + ' מִתּוֹךְ 124 מִלִּים' + (nw > 0 ? ' (' + nw + ' חֲדָשׁוֹת בַּסִּבּוּב הַזֶּה)' : '') + '.';
+  report();
   $('sc').textContent = firstOk;
   $('endMsg').textContent = firstOk === 12 ? 'מֻשְׁלָם! אֶפְשָׁר לְנַסּוֹת אֶת הַשָּׁלָב הַבָּא.'
     : firstOk >= 9 ? 'יָפֶה מְאֹד! עוֹד סִבּוּב, וְאוּלַי 12.'
@@ -305,13 +377,24 @@ function finish(){
 
 document.querySelectorAll('.lvl').forEach(b => b.onclick = () => start(+b.dataset.l));
 $('next').onclick = next;
-$('quit').onclick = () => { drawBest(); show('menu'); };
+const toMenu = () => { drawBest(); drawKnown(); show('menu'); };
+$('quit').onclick = toMenu;
 $('again2').onclick = () => start(L);
-$('home').onclick = () => { drawBest(); show('menu'); };
+$('home').onclick = toMenu;
 $('toRules').onclick = () => show('rules');
 $('back').onclick = () => show('menu');
 $('snd').onclick = () => { sound = !sound; store.set('snd', sound); drawSnd(); };
-drawSnd(); drawBest();
+function enter(){
+  const v = $('nm').value.trim().replace(/\s+/g, ' ');
+  if(v.length < 2 || !v.includes(' ')){ $('nmErr').textContent = 'צָרִיךְ שֵׁם פְּרָטִי וְשֵׁם מִשְׁפָּחָה.'; return; }
+  USER = v; store.set('user', USER); $('nmErr').textContent = '';
+  toMenu(); report();
+}
+$('enter').onclick = enter;
+$('nm').onkeydown = e => { if(e.key === 'Enter') enter(); };
+$('swap').onclick = () => { $('nm').value = ''; show('login'); setTimeout(() => $('nm').focus(), 100); };
+drawSnd();
+if(USER){ toMenu(); if(us.get('pending', false)) report(); } else show('login');
 </script>
 </body>
 </html>
