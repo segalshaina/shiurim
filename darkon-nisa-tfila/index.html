@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דרכון ניסע תפילה, הדמיה של החוברת</title>
+<meta name="claude:search" content="הדמיה של חוברת דרכון בת שמונה עמודים שמדפדפים בה כמו בחוברת אמיתית, מימין לשמאל. לוחצים על הדף, בחיצים או מחליקים כדי להפוך עמוד, ושורת תמונות קטנות קופצת לכל פתיחה. כפתור למעלה מחליף בין גרסה עם עמוד של חנה לגרסה בלעדיו. שמיים בהירים עם עננים, דפים בצבע נייר עם צלליות כחולות. Flipbook, booklet preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#cfeaf7,#0f1a33);--bg2:light-dark(#fde7d3,#1d2b52);
+  --ink:light-dark(#14224A,#eef3ff);--soft:light-dark(#1F5FBF,#9cc8ff);--acc:#E0762F;
+  --btn:light-dark(#ffffff,#22325e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 "Varela Round",Arial,sans-serif;overflow-x:clip;
+  background:radial-gradient(120% 80% at 50% 110%,var(--bg2) 0%,transparent 60%),linear-gradient(180deg,var(--bg) 0%,var(--bg) 40%,var(--bg2) 100%);
+  display:flex;flex-direction:column;min-height:100dvh}
+header{text-align:center;padding:18px 16px 4px}
+h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.05;font-weight:400}
+header p{margin:6px 0 0;color:var(--soft);font-size:15px}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 16px;min-height:300px;perspective:2600px;touch-action:pan-y}
+#book{position:relative;transition:transform .7s ease;transform-style:preserve-3d}
+.leaf{position:absolute;inset-block-start:0;left:0;width:50%;height:100%;transform-origin:right center;
+  transform-style:preserve-3d;transition:transform .85s cubic-bezier(.45,.05,.3,1);cursor:pointer}
+.leaf.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  background:#FFFBF5 center/cover no-repeat;box-shadow:0 14px 40px rgba(20,34,74,.25)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none}
+.front{border-radius:10px 0 0 10px}
+.front::after{background:linear-gradient(to left,rgba(60,50,40,.28),rgba(60,50,40,0) 9%)}
+.back{transform:rotateY(180deg);border-radius:0 10px 10px 0}
+.back::after{background:linear-gradient(to right,rgba(60,50,40,.28),rgba(60,50,40,0) 9%)}
+.cover.front::after,.cover.back::after{background:linear-gradient(to left,rgba(255,255,255,.35),rgba(255,255,255,0) 3%)}
+.cover.back::after{background:linear-gradient(to right,rgba(255,255,255,.35),rgba(255,255,255,0) 3%)}
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 16px}
+nav button{width:52px;height:52px;border-radius:50%;border:0;background:var(--btn);color:var(--ink);font-size:24px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(20,34,74,.15)}
+nav button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#where{min-width:150px;text-align:center;font-size:17px}
+#thumbs{display:flex;gap:10px;justify-content:center;padding:10px 16px 22px;overflow-x:auto}
+#thumbs button{flex:none;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;padding:4px;border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.7}
+#thumbs button[aria-current=true]{opacity:1;background:color-mix(in srgb,var(--btn) 70%,transparent)}
+#thumbs span.pics{display:flex;height:64px;box-shadow:0 3px 10px rgba(20,34,74,.18)}
+#thumbs img{height:64px;width:auto;display:block}
+#ver{display:inline-flex;margin-top:12px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--btn) 60%,transparent);gap:4px}
+#ver button{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:17px;cursor:pointer}
+#ver button[aria-pressed=true]{background:var(--btn);color:var(--acc);box-shadow:0 3px 10px rgba(20,34,74,.15)}
+#book .face{transition:opacity .22s}
+#book.swap .face{opacity:.15}
+@media(prefers-reduced-motion:reduce){.leaf,#book{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>דַּרְכּוֹן נִיסַּע תְּפִלָּה</h1>
+  <p>הדמיה של החוברת, 8 עמודים. לדפדף בלחיצה על הדף, בחיצים או בהחלקה.</p>
+  <div id="ver" role="group" aria-label="גרסה">
+    <button data-s="with">עם חַנָּה</button><button data-s="without">בלי חַנָּה</button>
+  </div>
+</header>
+<div id="stage"><div id="book" aria-live="polite"></div></div>
+<nav>
+  <button id="prev" aria-label="עמוד קודם">→</button>
+  <div id="where"></div>
+  <button id="next" aria-label="עמוד הבא">←</button>
+</nav>
+<div id="thumbs"></div>
+<script>
+{
+const N = 8, L = N / 2, R = 1224 / 868;
+const sets = {with: [1, 2, 3, 4, 5, 6, 7, 8], without: [1, 2, 3, 4, 5, 7, 2, 8]};
+let set = sets.with;
+const src = i => `pages/p${set[i - 1]}.jpg`;
+const views = [
+  {t: "כריכה", p: [1]}, {t: "עמודים 2 ו-3", p: [2, 3]}, {t: "עמודים 4 ו-5", p: [4, 5]},
+  {t: "עמודים 6 ו-7", p: [6, 7]}, {t: "כריכה אחורית", p: [8]}];
+const book = document.getElementById("book"), stage = document.getElementById("stage");
+const where = document.getElementById("where"), prev = document.getElementById("prev"), next = document.getElementById("next");
+const thumbs = document.getElementById("thumbs");
+let f = 0, pw = 300;
+
+book.innerHTML = Array.from({length: L}, (_, i) => {
+  const a = 2 * i + 1, b = a + 1, cv = i === 0 ? " cover" : "", cb = i === L - 1 ? " cover" : "";
+  return `<div class="leaf" data-i="${i}"><div class="face front${cv}" data-p="${a}" role="img" aria-label="עמוד ${a}"></div>` +
+    `<div class="face back${cb}" data-p="${b}" role="img" aria-label="עמוד ${b}"></div></div>`;
+}).join("");
+const leaves = [...book.querySelectorAll(".leaf")];
+const faces = [...book.querySelectorAll(".face")];
+
+thumbs.innerHTML = views.map((v, i) =>
+  `<button data-v="${i}"><span class="pics">${[...v.p].reverse().map(p => `<img data-p="${p}" alt="">`).join("")}</span>${v.t}</button>`).join("");
+const timgs = [...thumbs.querySelectorAll("img")];
+
+function paint() {
+  faces.forEach(el => el.style.backgroundImage = `url(${src(+el.dataset.p)})`);
+  timgs.forEach(el => el.src = src(+el.dataset.p));
+  document.querySelectorAll("#ver button").forEach(b => b.setAttribute("aria-pressed", sets[b.dataset.s] === set));
+}
+document.getElementById("ver").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b || sets[b.dataset.s] === set) return;
+  set = sets[b.dataset.s];
+  book.classList.add("swap");
+  setTimeout(() => { paint(); book.classList.remove("swap"); }, 220);
+});
+paint();
+
+function size() {
+  const w = stage.clientWidth - 32, h = stage.clientHeight - 24;
+  pw = Math.max(120, Math.min(w / 2, h / R, 520));
+  book.style.width = 2 * pw + "px"; book.style.height = pw * R + "px";
+  draw();
+}
+function draw() {
+  leaves.forEach((el, i) => {
+    el.classList.toggle("on", i < f);
+    if (!el.dataset.busy) el.style.zIndex = i < f ? i + 1 : L - i;
+  });
+  const shift = f === 0 ? pw / 2 : f === L ? -pw / 2 : 0;
+  book.style.transform = `translateX(${shift}px)`;
+  where.textContent = views[f].t;
+  prev.disabled = f === 0; next.disabled = f === L;
+  thumbs.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", i === f));
+}
+function go(to) {
+  to = Math.max(0, Math.min(L, to));
+  if (to === f) return;
+  const lo = Math.min(f, to), hi = Math.max(f, to);
+  for (let i = lo; i < hi; i++) {
+    const el = leaves[i], k = to > f ? i - lo : hi - 1 - i;
+    el.dataset.busy = 1; el.style.zIndex = 50 + (to > f ? i : L - i);
+    el.style.transitionDelay = k * 140 + "ms";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { delete el.dataset.busy; el.style.transitionDelay = ""; draw(); }, 880 + k * 140);
+  }
+  f = to; draw();
+}
+prev.addEventListener("click", () => go(f - 1));
+next.addEventListener("click", () => go(f + 1));
+thumbs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.v); });
+let swiped = false;
+book.addEventListener("click", e => {
+  if (swiped) { swiped = false; return; }
+  const r = book.getBoundingClientRect(), mid = r.left + r.width / 2;
+  go(e.clientX < mid ? f + 1 : f - 1);
+});
+addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") go(f + 1);
+  if (e.key === "ArrowRight") go(f - 1);
+});
+let sx = null;
+stage.addEventListener("pointerdown", e => { sx = e.clientX; });
+stage.addEventListener("pointerup", e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx; sx = null;
+  if (Math.abs(dx) > 40) { swiped = true; setTimeout(() => swiped = false, 400); go(dx > 0 ? f + 1 : f - 1); }
+});
+const ro = new ResizeObserver(size); ro.observe(stage);
+size();
+}
+</script>
+</body>
+</html>
