@@ -73,9 +73,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 <script>
 {
 const N = 8, L = N / 2, R = 1224 / 868;
-const sets = {with: [1, 2, 3, 4, 5, 6, 7, 8], without: [1, 2, 3, 4, 5, 7, 2, 8]};
+const sets = {with: [1, 2, 3, 4, 5, 6, 7, 8], without: [1, 2, 3, 4, 5, 9, 10, 8]};
 let set = sets.with;
-const src = i => `pages/p${set[i - 1]}.jpg?v=2`;
+const src = i => `pages/p${set[i - 1]}.jpg?v=4`;
 const views = [
   {t: "כריכה", p: [1]}, {t: "עמודים 2 ו-3", p: [2, 3]}, {t: "עמודים 4 ו-5", p: [4, 5]},
   {t: "עמודים 6 ו-7", p: [6, 7]}, {t: "כריכה אחורית", p: [8]}];
