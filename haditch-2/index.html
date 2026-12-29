@@ -151,12 +151,6 @@ html[lang=he] .go{font-family:'Heebo',sans-serif}
     <button class="again" id="again" type="button" data-t="again"></button>
   </section>
 
-  <section class="card">
-    <h2 data-t="qH"></h2>
-    <p data-t="qP"></p>
-    <a class="wa" id="qWa" target="_blank" rel="noopener" data-t="waBtn"></a>
-  </section>
-
   <p class="foot" data-t="foot"></p>
 </main>
 
@@ -216,7 +210,6 @@ function apply(){
   document.documentElement.dir = lang === 'ru' ? 'ltr' : 'rtl';
   $('lang').textContent = lang === 'ru' ? 'בעברית' : 'По-русски';
   document.querySelectorAll('[data-t]').forEach(function(e){ var v = L()[e.getAttribute('data-t')]; if (typeof v === 'string') e.textContent = v; });
-  $('qWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L().qText);
   sum(); seats(); if (last) showDone(last.r, last.a);
 }
 $('lang').onclick = function(){ lang = lang === 'ru' ? 'he' : 'ru'; history.replaceState(null,'',lang === 'ru' ? '#ru' : location.pathname + location.search); apply(); };
