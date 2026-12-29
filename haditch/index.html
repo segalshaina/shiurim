@@ -80,6 +80,10 @@ html[lang=he] .go{font-family:'Heebo',sans-serif}
 .done h2{color:var(--ok)}
 .wa{display:block;text-align:center;margin-top:14px;padding:13px;background:var(--ok);color:#fff;font-weight:800;text-decoration:none;font-size:18px;border:2px solid var(--ok)}
 .again{background:none;border:0;color:var(--ink2);text-decoration:underline;font:inherit;font-size:14px;margin-top:12px;cursor:pointer}
+.cardbox{margin-top:12px;border:2px dashed var(--ink);padding:12px;text-align:center}
+.cardbox .lbl{font-size:14px;font-weight:700}
+.cardbox .num{font-size:24px;font-weight:800;direction:ltr;letter-spacing:.04em;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.copy{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;padding:8px 16px;cursor:pointer}
 .foot{text-align:center;font-size:13px;color:var(--ink2);margin-top:26px}
 </style>
 </head>
@@ -155,6 +159,7 @@ html[lang=he] .go{font-family:'Heebo',sans-serif}
   <section class="card done hide" id="done">
     <h2 id="doneH"></h2>
     <p id="doneP"></p>
+    <div class="cardbox hide" id="cardBox"><div class="lbl" data-t="cardL"></div><div class="num" id="cardNum"></div><button class="copy" id="copy" type="button" data-t="copy"></button></div>
     <a class="wa" id="wa" target="_blank" rel="noopener" data-t="waBtn"></a>
     <button class="again" id="again" type="button" data-t="again"></button>
   </section>
@@ -175,10 +180,12 @@ he: {
   condH:'בדרך', c1:'בנסיעה הלוך יהיה לימוד ומשחק על הלימוד, כהכנה.', c2:'מי שמגיעה איתנו, זה בתנאי שהיא לומדת איתנו ומשתתפת במשחק.',
   priceL:'העלות לבת', priceN:'1,000 גריבנה', limited:'מספר המקומות מוגבל!',
   formH:'הרשמה', name:'שם ושם משפחה', phone:'מספר טלפון', payH:'איך משלמים?', cash:'במזומן', transfer:'בהעברה',
-  payNote:'במזומן: מביאות את הכסף ישר לאוטובוס. בהעברה: אחרי ההרשמה ליצור קשר עם שיינא סגל בוואטסאפ, \u2066+972533865503\u2069.',
+  payNote:'במזומן: מביאות את הכסף ישר לאוטובוס. בהעברה: מעבירים לכרטיס מונובנק של שיינא סגל, ושולחים לה את הקבלה בוואטסאפ.',
   agree:'אני לומדת איתכן בדרך ומשתתפת במשחק', go:'אני נרשמת', goWait:'לרשימת ההמתנה', sending:'שולחת...',
   eName:'צריך לכתוב שם ושם משפחה', ePhone:'צריך לכתוב מספר טלפון', ePay:'צריך לבחור איך משלמים', eAgree:'צריך לסמן שמשתתפים בלימוד ובמשחק', eNet:'לא נשלח, אפשר לנסות שוב',
-  okH:'ההרשמה נקלטה!', okP:function(p,c){return c ? 'המקום שמור. את 1,000 הגריבנה במזומן מביאים ישר לאוטובוס.' : 'המקום שמור. עכשיו נשאר ליצור קשר עם שיינא סגל בוואטסאפ (\u2066+972533865503\u2069) כדי לסדר את ההעברה.'},
+  okH:'ההרשמה נקלטה!', okP:function(p,c,k){return c ? 'המקום שמור. את 1,000 הגריבנה במזומן מביאים ישר לאוטובוס.' : k ? 'המקום שמור. עכשיו להעביר 1,000 גריבנה לכרטיס מונובנק של שיינא סגל, ולשלוח לה את הקבלה בוואטסאפ.' : 'המקום שמור. עכשיו נשאר ליצור קשר עם שיינא סגל בוואטסאפ (\u2066+972533865503\u2069) כדי לסדר את ההעברה.'},
+  cardL:'כרטיס מונובנק · שיינא סגל', copy:'העתקת המספר', copied:'הועתק', waRcpt:'לשלוח קבלה לשיינא בוואטסאפ',
+  waRcptText:function(n){return 'שלום שיינא, נרשמתי להסעה להאדיטש: '+n+'. מצרפת קבלה על ההעברה.'},
   alH:'כבר רשומה', alP:'השם הזה כבר ברשימה. לשאלות ולתשלום אפשר לכתוב לשיינא.',
   wtH:'נכנסת לרשימת ההמתנה', wtP:'כרגע כל המקומות תפוסים. אם יתפנה מקום, שיינא תעדכן.',
   payWord:{cash:'במזומן',transfer:'בהעברה'}, waBtn:'לכתוב לשיינא בוואטסאפ',
@@ -195,10 +202,12 @@ ru: {
   condH:'В дороге', c1:'По дороге туда будет учёба и игра по выученному, как подготовка.', c2:'Едет с нами та, кто учится вместе с нами и участвует в игре.',
   priceL:'Стоимость за девочку', priceN:'1 000 грн', limited:'Количество мест ограничено!',
   formH:'Регистрация', name:'Имя и фамилия', phone:'Номер телефона', payH:'Как платить?', cash:'Наличными', transfer:'Переводом',
-  payNote:'Наличными: деньги приносишь прямо в автобус. Переводом: после регистрации свяжись с Шейной Сегаль в WhatsApp, \u2066+972533865503\u2069.',
+  payNote:'Наличными: деньги приносишь прямо в автобус. Переводом: на карту Monobank Шейны Сегаль, а квитанцию отправляешь ей в WhatsApp.',
   agree:'Я учусь с вами в дороге и участвую в игре', go:'Записаться', goWait:'В лист ожидания', sending:'Отправляю...',
   eName:'Нужно написать имя и фамилию', ePhone:'Нужно написать номер телефона', ePay:'Нужно выбрать, как платить', eAgree:'Нужно отметить, что участвуешь в учёбе и игре', eNet:'Не отправлено, попробуй ещё раз',
-  okH:'Ты записана!', okP:function(p,c){return c ? 'Твоё место забронировано. 1000 грн наличными приносишь прямо в автобус.' : 'Твоё место забронировано. Теперь нужно связаться с Шейной Сегаль в WhatsApp (\u2066+972533865503\u2069), чтобы договориться о переводе.'},
+  okH:'Ты записана!', okP:function(p,c,k){return c ? 'Твоё место забронировано. 1000 грн наличными приносишь прямо в автобус.' : k ? 'Твоё место забронировано. Теперь переведи 1000 грн на карту Monobank Шейны Сегаль и отправь ей квитанцию в WhatsApp.' : 'Твоё место забронировано. Теперь нужно связаться с Шейной Сегаль в WhatsApp (\u2066+972533865503\u2069), чтобы договориться о переводе.'},
+  cardL:'Карта Monobank · Шейна Сегаль', copy:'Скопировать номер', copied:'Скопировано', waRcpt:'Отправить квитанцию Шейне в WhatsApp',
+  waRcptText:function(n){return 'Здравствуйте, Шейна! Я записалась на поездку в Гадяч: '+n+'. Отправляю квитанцию о переводе.'},
   alH:'Уже записана', alP:'Это имя уже в списке. По вопросам и оплате можно написать Шейне.',
   wtH:'Ты в листе ожидания', wtP:'Сейчас все места заняты. Если место освободится, Шейна сообщит.',
   payWord:{cash:'наличными',transfer:'переводом'}, waBtn:'Написать Шейне в WhatsApp',
@@ -235,7 +244,7 @@ function seats(){
 }
 
 function load(n){
-  fetch(API + '?trip=1').then(function(r){return r.json()}).then(function(d){ info = d; seats(); })
+  fetch(API + '?trip=1').then(function(r){return r.json()}).then(function(d){ info = d; seats(); if (last) showDone(last.r, last.a); })
     .catch(function(){ if (n < 3) setTimeout(function(){ load(n+1) }, 1500); });
 }
 
@@ -266,12 +275,21 @@ $('f').addEventListener('submit', function(ev){
 function showDone(r, a){
   var l = L(), pw = l.payWord[a.pay] || '';
   $('doneH').textContent = r.status === 'ok' ? l.okH : r.status === 'already' ? l.alH : l.wtH;
-  var cash = a.pay === 'cash';
-  $('doneP').textContent = r.status === 'ok' ? l.okP(pw, cash) : r.status === 'already' ? l.alP : l.wtP;
-  $('wa').classList.toggle('hide', r.status === 'ok' && cash);
-  $('wa').href = 'https://wa.me/' + (r.wa || '') + '?text=' + encodeURIComponent(l.waText(a.name, pw));
+  var cash = a.pay === 'cash', card = (info && info.card) || r.card || '', ok = r.status === 'ok';
+  var rcpt = ok && !cash && !!card;
+  $('doneP').textContent = ok ? l.okP(pw, cash, card) : r.status === 'already' ? l.alP : l.wtP;
+  $('cardBox').classList.toggle('hide', !rcpt);
+  $('cardNum').textContent = card;
+  $('wa').classList.toggle('hide', ok && cash);
+  $('wa').textContent = rcpt ? l.waRcpt : l.waBtn;
+  $('wa').href = 'https://wa.me/' + (r.wa || '972533865503') + '?text=' + encodeURIComponent(rcpt ? l.waRcptText(a.name) : l.waText(a.name, pw));
   $('formBox').classList.add('hide'); $('done').classList.remove('hide');
 }
+$('copy').onclick = function(){
+  var t = $('cardNum').textContent.replace(/\s/g, ''), b = $('copy');
+  function done(){ b.textContent = L().copied; setTimeout(function(){ b.textContent = L().copy; }, 1800); }
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done();
+};
 $('again').onclick = function(){
   last = null; mineSeat = -1; try { localStorage.removeItem('haditch'); } catch(e){}
   $('f').reset(); $('done').classList.add('hide'); $('formBox').classList.remove('hide'); seats(); load(0);
