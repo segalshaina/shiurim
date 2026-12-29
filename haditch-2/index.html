@@ -151,6 +151,12 @@ html[lang=he] .go{font-family:'Heebo',sans-serif}
     <button class="again" id="again" type="button" data-t="again"></button>
   </section>
 
+  <section class="card">
+    <h2 data-t="qH"></h2>
+    <p data-t="qP"></p>
+    <a class="wa" id="qWa" target="_blank" rel="noopener" data-t="waBtn"></a>
+  </section>
+
   <p class="foot" data-t="foot"></p>
 </main>
 
@@ -176,6 +182,7 @@ he: {
   alH:'כבר ברשימה', alP:'השם הזה כבר ברשימה. לשאלות אפשר לכתוב לשיינא סגל בוואטסאפ.',
   wtH:'ההרשמה לרשימת ההמתנה נקלטה', wtP:'כרגע כל המקומות תפוסים. אם יתפנה מקום, שיינא תעדכן.',
   waBtn:'לכתוב לשיינא בוואטסאפ', waText:function(n){return 'שלום שיינא, לגבי ההסעה הנוספת להאדיטש: '+n+'.'},
+  qH:'שאלות?', qP:'אפשר לפנות לשיינא סגל בוואטסאפ: \u2066+972533865503\u2069', qText:'שלום שיינא, שאלה לגבי ההסעה הנוספת להאדיטש:',
   again:'הרשמה נוספת', foot:'הסעה להאדיטש · דנייפר'
 },
 ru: {
@@ -195,6 +202,7 @@ ru: {
   alH:'Уже в списке', alP:'Это имя уже в списке. По вопросам можно написать Шейне Сегаль в WhatsApp.',
   wtH:'Вы в листе ожидания', wtP:'Сейчас все места заняты. Если место освободится, Шейна сообщит.',
   waBtn:'Написать Шейне в WhatsApp', waText:function(n){return 'Здравствуйте, Шейна! По поводу дополнительного автобуса в Гадяч: '+n+'.'},
+  qH:'Вопросы?', qP:'Можно написать Шейне Сегаль в WhatsApp: \u2066+972533865503\u2069', qText:'Здравствуйте, Шейна! Вопрос по поводу дополнительного автобуса в Гадяч:',
   again:'Ещё одна регистрация', foot:'Поездка в Гадяч · Днепр'
 }};
 var lang = location.hash === '#ru' ? 'ru' : 'he';
@@ -208,6 +216,7 @@ function apply(){
   document.documentElement.dir = lang === 'ru' ? 'ltr' : 'rtl';
   $('lang').textContent = lang === 'ru' ? 'בעברית' : 'По-русски';
   document.querySelectorAll('[data-t]').forEach(function(e){ var v = L()[e.getAttribute('data-t')]; if (typeof v === 'string') e.textContent = v; });
+  $('qWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L().qText);
   sum(); seats(); if (last) showDone(last.r, last.a);
 }
 $('lang').onclick = function(){ lang = lang === 'ru' ? 'he' : 'ru'; history.replaceState(null,'',lang === 'ru' ? '#ru' : location.pathname + location.search); apply(); };
