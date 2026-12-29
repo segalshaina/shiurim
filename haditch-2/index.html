@@ -84,6 +84,8 @@ html[lang=he] .go{font-family:'Heebo',sans-serif}
 .done h2{color:var(--ok)}
 .wa{display:block;text-align:center;margin-top:14px;padding:13px;background:var(--ok);color:#fff;font-weight:800;text-decoration:none;font-size:18px;border:2px solid var(--ok)}
 .again{background:none;border:0;color:var(--ink2);text-decoration:underline;font:inherit;font-size:14px;margin-top:12px;cursor:pointer}
+.upd{background:var(--sun);border-color:var(--ink)}
+.updH{font-family:var(--head);font-size:24px;line-height:1.2;margin-bottom:4px}
 .foot{text-align:center;font-size:13px;color:var(--ink2);margin-top:26px}
 </style>
 </head>
@@ -100,6 +102,7 @@ html[lang=he] .go{font-family:'Heebo',sans-serif}
 </header>
 
 <main class="wrap">
+  <section class="card upd"><div class="updH" data-t="updH"></div><div data-t="updP"></div></section>
   <section class="card" id="seatsCard">
     <h2 data-t="seatsH"></h2>
     <div class="seatsHead">
@@ -113,7 +116,7 @@ html[lang=he] .go{font-family:'Heebo',sans-serif}
   <section class="card">
     <h2 data-t="timeH"></h2>
     <div class="time">
-      <div class="h">10:00</div><div class="w" data-t="t1"></div>
+      <div class="h">08:00</div><div class="w" data-t="t1"></div>
       <div class="h">16:00</div><div class="w" data-t="t2"></div>
       <div class="h">18:00</div><div class="w" data-t="t3"></div>
       <div class="h">00:00</div><div class="w" data-t="t4"></div>
@@ -160,11 +163,12 @@ var WA = '972533865503', TOTAL = 17, PRICE = 1400;
 function ruMest(n){ var a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'место' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'места' : 'мест'; }
 var T = {
 he: {
+  updH:'עדכון בשעות!', updP:'שימו לב: היציאה הוקדמה ל-8:00 בבוקר, במקום 10:00.',
   kick:'הסעה נוספת', title:'הסעה מאורגנת להאדיטש', date:'כ"ד טבת · יום ראשון הקרוב',
   seatsH:'המקומות בהסעה', lgTaken:'תפוס', lgFree:'פנוי',
   count:function(t,n){return '<b>'+t+'</b> מתוך '+n+' תפוסים'}, left:function(l){return l===1?'נשאר מקום אחד':'נשארו '+l+' מקומות'},
   full:'המקומות נגמרו', loading:'טוען...',
-  timeH:'שעות משוערות', t1:'יוצאים ממנורה', t2:'הגעה', t3:'יציאה חזרה', t4:'מגיעים',
+  timeH:'שעות משוערות', t1:'יוצאים ממנורה (עודכן, במקום 10:00)', t2:'הגעה', t3:'יציאה חזרה', t4:'מגיעים',
   bringH:'מה מביאים מהבית', b1:'מים', b2:'אוכל לדרך', food:'במקום יהיה אוכל לכולם באוהלים (בר)',
   priceL:'העלות לנוסע/ת', priceN:'1,400 גריבנה', cashOnly:'התשלום רק במזומן, באוטובוס',
   formH:'הרשמה', name:'שם ושם משפחה', phone:'מספר טלפון', nH:'כמה מקומות?',
@@ -180,11 +184,12 @@ he: {
   again:'הרשמה נוספת', foot:'הסעה להאדיטש · דנייפר'
 },
 ru: {
+  updH:'Изменение времени!', updP:'Обратите внимание: выезд перенесён на 8:00 утра, вместо 10:00.',
   kick:'Дополнительный автобус', title:'Организованный автобус в Гадяч', date:'24 Тевета · в это воскресенье',
   seatsH:'Места в автобусе', lgTaken:'занято', lgFree:'свободно',
   count:function(t,n){return 'Занято <b>'+t+'</b> из '+n}, left:function(l){return 'Осталось мест: '+l},
   full:'Мест больше нет', loading:'Загрузка...',
-  timeH:'Примерное время', t1:'выезжаем от «Меноры»', t2:'приезд', t3:'выезд обратно', t4:'возвращаемся',
+  timeH:'Примерное время', t1:'выезжаем от «Меноры» (изменено, вместо 10:00)', t2:'приезд', t3:'выезд обратно', t4:'возвращаемся',
   bringH:'Что взять из дома', b1:'воду', b2:'еду в дорогу', food:'На месте в шатрах будет еда для всех (бар)',
   priceL:'Стоимость за человека', priceN:'1 400 грн', cashOnly:'Оплата только наличными, в автобусе',
   formH:'Регистрация', name:'Имя и фамилия', phone:'Номер телефона', nH:'Сколько мест?',
